@@ -252,9 +252,9 @@
     const meta = (p.meta || []).map((m) => `<div><dt>${esc(m.label)}</dt><dd>${inline(m.value)}</dd></div>`);
     if (p.team?.role) meta.push(`<div class="wide"><dt>${T('name.role')}</dt><dd>${inline(p.team.role)}</dd></div>`);
     const extra = (p.links?.extra || []).filter((l) => isUrl(l.url));
-    // 버튼 순서: 시연 영상(강조) → 프로젝트 상세 문서 → 슬라이드 → GitHub. 영상이 없으면 상세 문서가 강조
+    // 버튼 순서: 시연 영상(강조) → 프로젝트 상세 문서(강조) → 슬라이드 → GitHub
     const hasVideo = isUrl(p.links?.video);
-    const btns = [hasVideo && btn(p.links.video, T('name.video'), 'external', 'btn primary'), btn(PF.docUrl(p.id), T('name.doc'), 'page', hasVideo ? undefined : 'btn primary'),
+    const btns = [hasVideo && btn(p.links.video, T('name.video'), 'external', 'btn primary'), btn(PF.docUrl(p.id), T('name.doc'), 'page', 'btn primary'),
       btn(PF.projectUrl(p.id), T('name.deck'), 'page'), isUrl(p.links?.github) && btn(p.links.github, 'GitHub', 'external'),
       ...extra.map((l) => btn(l.url, esc(l.label), 'external'))].filter(Boolean);
     const urls = [hasVideo && [t('name.video'), shortUrl(p.links.video), p.links.video, 'external'], [t('name.doc'), PF.visibleUrl(PF.docUrl(p.id)), PF.docUrl(p.id), 'page'],
