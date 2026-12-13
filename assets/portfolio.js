@@ -1,5 +1,5 @@
 // 포트폴리오 페이지(index.html) — 아래로 읽는 한 페이지 + A4 인쇄(제출 PDF)
-//   순서: 머리(이름·정체성·연락처) → 자기소개 → 기술 스택 → 프로젝트마다 소개 + 기능 소개 → 한눈에 보기 → 연락처
+//   순서: 첫 화면 판(이름·직무·한 줄 정체성·연락처) → 학력 및 활동 → 기술 스택 → 자기소개 → 프로젝트마다 소개 + 기능 소개 → 연락처. 프로젝트 카드는 projects.html
 //   기능 소개: 화면(그 기능 절의 이미지 highlights[].image만)은 왼쪽에 모으고, 기능 설명과 [슬라이드 열기]는 오른쪽 목록에 한 열로 맞춤
 //   모든 글은 data/portfolio.json·data/projects/*.json 값 그대로입니다. 절 이름·버튼 같은 UI 문구는 문구 표(PF.t, assets/strings.js + theme/strings.tsv)에서 옵니다.
 //   주소: #<절 id>(cover · intro · stack · p-<폴더> · p-<폴더>-core · glance · contact). 예전 포트폴리오 슬라이드 주소(#s=<장면 id> · #<번호>)는 같은 절로 넘깁니다.
@@ -54,6 +54,9 @@
   function go(projects) {
     const want = legacyTarget(projects);
     const el = want && document.getElementById(want);
+    // 프로젝트 절은 projects.html로 옮김: 예전 주소 index.html#p-<폴더>(-core)는 그 프로젝트 페이지로
+    const moved = !el && document.body.dataset.view !== 'projects' && /^p-(.+?)(-core)?$/.exec(want || '');
+    if (moved && projects.some((p) => p.id === moved[1])) { location.replace(`projects.html?p=${encodeURIComponent(moved[1])}${moved[2] ? `#p-${encodeURIComponent(moved[1])}-core` : ''}`); return want; }
     if (!el) return '';
     if (location.hash !== `#${encodeURIComponent(want)}`) try { history.replaceState(null, '', `${location.pathname}${location.search}#${encodeURIComponent(want)}`); } catch { /* 그대로 */ }
     el.scrollIntoView({ behavior: 'instant', block: 'start' });        // 부드러운 스크롤은 가려진 창에서 멈춤 → 바로 이동
@@ -91,55 +94,136 @@
       <div class="sec-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(title)}</h2></div>${right ? `<p class="sec-r">${esc(right)}</p>` : ''}</div>${body}</div></section>`;
     const out = [];
 
-    // ① 머리: 이름 · 영문 이름 · 한 줄 정체성 · 연락처
-    out.push(`<section id="cover" class="hero"><p class="hero-mark no-print" aria-hidden="true">${esc(prof.nameEn || nameT)}</p><div class="wrap">
-      <div class="hero-top"><p class="eyebrow">${T('en.portfolio')}</p>${pf.generatedAt ? `<p class="upd">${T('page.updated', { date: pf.generatedAt })}</p>` : ''}</div>
-      <h1>${esc(nameT)}${prof.nameEn ? `<span class="en" lang="en">${esc(prof.nameEn)}</span>` : ''}</h1>
-      ${prof.headline ? `<p class="headline">${inline(prof.headline)}</p>` : ''}
-      <div class="btns no-print">${[prof.email && link({ href: `mailto:${prof.email}`, label: esc(prof.email), kind: 'mail', cls: 'btn' }),
-        isUrl(prof.github) && btn(prof.github, 'GitHub', 'external'), ...profLinks.map((l) => btn(l.url, esc(l.label), 'external'))].filter(Boolean).join('')}</div>
-      ${printUrls([prof.email && [t('page.print-email'), prof.email, `mailto:${prof.email}`, 'mail'], isUrl(prof.github) && ['GitHub', shortUrl(prof.github), prof.github, 'external'],
-        ...profLinks.map((l) => [l.label, shortUrl(l.url), l.url, 'external']), [t('page.print-web'), PF.visibleUrl('')]].filter(Boolean))}
-    </div></section>`);
+    // 두 페이지가 이 렌더러를 함께 씀: index.html = 첫 화면 판 → 학력 및 활동 → 프로젝트 카드 → 기술 스택 → 자기소개 → 연락처
+    //                                projects.html?p=<폴더>(<body data-view="projects">) = 그 프로젝트의 소개 + 기능 소개(p가 없으면 모든 프로젝트를 차례로)
+    const VIEW = document.body.dataset.view || 'main';
+    const HOME = 'index.html', DETAIL = 'projects.html';
+    const rs = pf.resume || {};
+    const facts = rs.facts || [];
+    const acts = rs.activities || [];
+    const tel = (n) => `tel:${String(n).replace(/[^\d+]/g, '')}`;
 
-    // ② 자기소개: profile.intro를 줄바꿈까지 그대로(고쳐 쓰지 않음)
-    if (prof.intro) out.push(sec('intro', t('en.about'), t('page.intro'), '',`<div class="about">${prof.intro.split(/\n+/).filter((l) => l.trim()).map((l) => `<p>${inline(l)}</p>`).join('')}</div>`));
+    // 프로젝트 카드(cards[] 순서, 없으면 projects 순서): 대표 이미지 · 제목 · 꼬리표(형식·인원·기간) · 내 역할 · 핵심 기술. empty = 자리만
+    const cards = (pf.cards || projects.map((p) => ({ project: p.id }))).filter((c) => c.empty || byId[c.project]);
+    const cardList = `<ul class="pcards">${cards.map((c) => {
+      if (c.empty) return `<li class="pc-empty" aria-hidden="true"><div></div></li>`;
+      const p = byId[c.project];
+      return `<li><a href="${DETAIL}?p=${encodeURIComponent(p.id)}">
+        <div class="pc-im">${p.cover ? `<img src="${esc(PF.srcPath(p.id, p.cover))}" alt="">` : ''}</div>
+        <div class="pc-b"><p class="pc-t">${esc(p.title)}</p>
+          ${(c.tags || []).length ? `<ul class="pc-tags">${c.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="pc-m">${esc(PF.teamLabel(p.team))}</p>`}
+          ${c.role ? `<p class="pc-r">${inline(c.role)}</p>` : ''}
+          ${(c.tech || []).length ? `<ul class="pc-tech">${c.tech.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></a></li>`;
+    }).join('')}</ul>`;
 
-    // ③ 기술 스택: 기술마다 "무엇을 만들며 썼는지"(evidence)와 근거 프로젝트(같은 페이지의 그 프로젝트로)
-    if ((pf.skills || []).length) out.push(sec('stack', t('en.skills'), t('page.stack'), t('page.stack-note'),`<ul class="skills">${pf.skills.map((s) => `<li class="skill">
-      <h3>${esc(s.name)}</h3><ul>${(s.evidence || []).map((e) => `<li><span>${inline(e.text)}</span>${byId[e.project] ? link({ href: `#p-${e.project}`, label: esc(byId[e.project].title), kind: 'anchor', cls: 'chip' }) : ''}</li>`).join('')}</ul></li>`).join('')}</ul>`, 'tint'));
+    if (VIEW === 'projects') {
+      const want = new URLSearchParams(location.search).get('p');
+      const list = want && byId[want] ? [byId[want]] : projects;
+      const one = list.length === 1 && projects.length > 1;
+      document.title = `${one ? list[0].title + ' · ' : ''}${prof.name ? prof.name + ' · ' : ''}프로젝트`;
+      const body = list.map((p) => {
+        const j = projects.indexOf(p);
+        return sec(`p-${p.id}`, t('page.project-no', { no: pad2(j + 1), total }), p.title, PF.teamLabel(p.team), projectIntro(p, btn, printUrls) + features(p), 'proj');
+      }).join('');
+      // 다른 프로젝트로: 위 막대에 프로젝트 이름들(지금 것은 표시), 아래에 이전 · 다음
+      const navP = projects.map((p) => `<li><a href="${DETAIL}?p=${encodeURIComponent(p.id)}"${one && p === list[0] ? ' aria-current="page"' : ''}>${esc(p.title)}</a></li>`).join('');
+      let pager = '';
+      if (one) {
+        const j = projects.indexOf(list[0]), prev = projects[j - 1], next = projects[j + 1];
+        pager = `<nav class="pager no-print wrap" aria-label="이전 · 다음 프로젝트">${prev ? `<a href="${DETAIL}?p=${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>` : '<span></span>'}
+          <a href="${HOME}#glance">프로젝트 목록</a>${next ? `<a href="${DETAIL}?p=${encodeURIComponent(next.id)}">${esc(next.title)} →</a>` : '<span></span>'}</nav>`;
+      }
+      root.innerHTML = `<header class="top no-print"><div class="wrap top-in">
+          <a class="top-name" href="${HOME}">${esc(nameT)}</a>
+          <nav aria-label="프로젝트 이동"><ul><li><a href="${HOME}#glance">← 목록</a></li>${navP}</ul></nav>
+          <button type="button" class="btn primary pdf" data-pdf>${T('ui.pdf')}</button></div></header>
+        <main id="main" class="detail-page">${body}${pager}</main>`;
+      root.querySelectorAll('img').forEach((i) => { if (!i.hasAttribute('loading')) i.loading = 'lazy'; i.decoding = 'async'; });
+      info.sections = list.map((p) => `p-${p.id}`);
+      info.projects = list.length;
+      return;
+    }
 
-    // ④ 한눈에 보기(기술 스택 바로 아래, 프로젝트 절 앞)(format/01 §1 프로젝트 요약 표) — 좁은 화면에서도 가로 스크롤이 없도록 표 대신 행 목록
-    if (projects.length) out.push(sec('glance', t('en.glance'), t('page.glance'), '',`<ul class="glance">${projects.map((p) => `<li>
-      <div class="g-t">${link({ href: `#p-${p.id}`, label: esc(p.title), kind: 'anchor' })}<p>${esc(PF.teamLabel(p.team))}</p></div>
-      <div class="g-b">${p.tagline ? `<p>${inline(p.tagline)}</p>` : ''}${(p.tags || []).length ? `<p class="g-tags">${esc(p.tags.slice(0, 4).join(' · '))}</p>` : ''}
-        ${p.team?.role ? `<p class="g-role"><b>${T('name.role-short')}</b> ${inline(p.team.role)}</p>` : ''}</div>
-      <div class="g-l">${projLinks(p)}</div></li>`).join('')}</ul>`));
+    // ① 첫 화면 판: 왼쪽 이름 · 직무(영문) · 한 줄 정체성 · [프로젝트 둘러보기] + 이메일 · 전화 · GitHub / 오른쪽 밝은 곡선 칸에 사진
+    const photo = prof.photo ? `<img class="hero-ph" src="${esc(PF.encodePath(prof.photo))}" alt="${esc(nameT)} 프로필 사진">` : '';
+    const contacts = [
+      prof.email && link({ href: `mailto:${prof.email}`, label: esc(prof.email), kind: 'mail', cls: 'bn-lk' }),
+      prof.phone && `<a class="bn-lk" href="${esc(tel(prof.phone))}">${esc(prof.phone)}</a>`,
+      isUrl(prof.github) && link({ href: prof.github, label: 'GitHub', cls: 'bn-lk' }),
+      ...profLinks.map((l) => link({ href: l.url, label: esc(l.label), cls: 'bn-lk' })),
+    ].filter(Boolean);
+    out.push(`<section id="cover" class="hero home"><div class="wrap"><div class="banner${photo ? '' : ' nophoto'}">
+      <div class="bn-l">
+        <h1>${esc(nameT)}</h1>
+        ${prof.role ? `<p class="bn-role" lang="en">${esc(prof.role)}</p>` : ''}
+        ${prof.headline ? `<p class="headline">${inline(prof.headline)}</p>` : ''}
+        <div class="bn-act">${projects.length ? `<a class="btn primary no-print" href="#glance">프로젝트 둘러보기 →</a>` : ''}${contacts.join('')}</div>
+      </div>${photo ? `<div class="bn-r">${photo}</div>` : ''}
+    </div></div></section>`);
 
-    // ⑤ 프로젝트마다 한 절: 소개(대표 이미지 · 메타 · 개발 의도) 아래에 기능 소개
-    projects.forEach((p, j) => {
-      const no = t('page.project-no', { no: pad2(j + 1), total });
-      out.push(sec(`p-${p.id}`, no, p.title, PF.teamLabel(p.team), projectIntro(p, btn, printUrls) + features(p), 'proj'));
-    });
+    // ② 학력 및 활동: 왼쪽 학력·장학 및 수상·자격·교육(resume.facts, 한 줄에 하나, **글자**는 강조) / 오른쪽 활동(resume.activities)
+    const fxG = (g) => `<div class="fx-g"><h3>${esc(g.name)}</h3><ul>${(g.items || []).map((it) => `<li><span class="fx-t">${inline(it.title).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</span>${it.sub ? `<span class="fx-s">${inline(it.sub)}</span>` : ''}</li>`).join('')}</ul></div>`;
+    const actHtml = acts.length ? `<div id="activity" class="fx-g act"><h3>활동</h3><ol class="tl">${acts.map((it) => `<li>
+      <p class="tl-p">${esc(it.period || '')}</p><div class="tl-b"><p class="tl-t">${inline(it.title)}</p>${it.sub ? `<p class="tl-s">${inline(it.sub)}</p>` : ''}
+      ${(it.details || []).length ? `<ul class="tl-d">${it.details.map((d) => `<li>${inline(d)}</li>`).join('')}</ul>` : ''}</div></li>`).join('')}</ol></div>` : '';
+    if (facts.length || acts.length) out.push(sec('resume', 'BACKGROUND', '학력 및 활동', '',
+      `<div class="fx">${facts.length ? `<div class="fx-c">${facts.map(fxG).join('')}</div>` : ''}${actHtml ? `<div class="fx-c">${actHtml}</div>` : ''}</div>`, 'compact'));
 
-    // ⑥ 연락처 + 프로젝트별 링크(그 밖의 링크는 주소까지)
-    out.push(`<footer id="contact" class="sec contact"><div class="wrap">
-      <p class="eyebrow">${T('en.contact')}</p>
-      <div class="ct">
-        <div class="ct-me"><p class="ct-name">${esc(nameT)}</p>
-          ${prof.email ? `<p class="em">${link({ href: `mailto:${prof.email}`, label: esc(prof.email), kind: 'mail' })}</p>` : ''}
-          ${isUrl(prof.github) ? `<p>${link({ href: prof.github, label: `<span class="url">${esc(shortUrl(prof.github))}</span>` })}</p>` : ''}
-          ${profLinks.map((l) => `<p><span class="k">${esc(l.label)}</span> ${link({ href: l.url, label: `<span class="url">${esc(shortUrl(l.url))}</span>` })}</p>`).join('')}
-          <p class="print-only"><span class="url">${esc(PF.visibleUrl(''))}</span></p></div>
-        <div class="ct-lk">${projects.map((p) => `<div><b>${esc(p.title)}</b><span class="row">${projLinks(p)}</span>${(p.links?.extra || []).filter((l) => isUrl(l.url))
-          .map((l) => `<span class="ex">${esc(l.label)} ${link({ href: l.url, label: `<span class="url">${esc(shortUrl(l.url))}</span>` })}</span>`).join('')}</div>`).join('')}</div>
-      </div></div></footer>`);
+    // ②-2 프로젝트 카드: 누르면 projects.html?p=<폴더>(그 프로젝트의 소개 + 기능 소개)
+    if (cards.length) out.push(sec('glance', 'PROJECTS', '프로젝트', `${projects.length}개`, cardList, 'band compact'));
 
-    const nav = [['intro', t('page.nav-intro'), prof.intro], ['stack', t('page.nav-stack'), (pf.skills || []).length], ['glance', t('page.nav-glance'), projects.length],
-      [projects[0] ? `p-${projects[0].id}` : '', t('page.nav-projects'), projects.length], ['contact', t('page.nav-contact'), true]].filter((x) => x[0] && x[2]);
+    // ③ 기술 스택: 묶음마다 핵심 기술(아이콘 + 이름) 아래에 딸린 기술(sub)을 작은 글씨로
+    const ICON = {
+      unity: 'devicon:unity/unity-original', 'c#': 'devicon:csharp/csharp-original', 'asp.net core': 'devicon:dotnetcore/dotnetcore-original',
+      git: 'devicon:git/git-original', notion: 'devicon:notion/notion-original', 'jetbrains rider': 'devicon:rider/rider-original',
+      'unreal engine': 'devicon:unrealengine/unrealengine-original', 'c/c++': 'devicon:cplusplus/cplusplus-original', asana: 'si:asana', 'claude code': 'si:claude', codex: 'si9:openai', chatgpt: 'si9:openai',   // OpenAI 로고는 지금 Simple Icons에서 빠져 9.21.0판에서 받음
+    };
+    const iconUrl = (name) => {
+      const k = ICON[String(name).toLowerCase()];
+      if (!k) return '';
+      const [src, path] = k.split(':');
+      if (src === 'si9') return `https://cdn.jsdelivr.net/npm/simple-icons@9.21.0/icons/${path}.svg`;
+      return src === 'si' ? `https://cdn.simpleicons.org/${path}` : `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}.svg`;
+    };
+    const groups = pf.stackGroups || [];
+    const tiles = groups.length ? `<ul class="stk">${groups.map((g) => `<li class="stk-g"><p class="k">${esc(g.name)}</p><ul>${(g.items || []).map((it) => {
+      const s = typeof it === 'string' ? { name: it } : it;
+      const ic = iconUrl(s.name);
+      return `<li><span class="stk-n1">${ic ? `<img class="stk-ic" src="${esc(ic)}" alt="" width="20" height="20">` : `<span class="stk-ic stk-ic0" aria-hidden="true">${esc(s.name.slice(0, 1))}</span>`}<b>${esc(s.name)}</b></span>${(s.sub || []).length ? `<span class="stk-sub">${s.sub.map(esc).join(' · ')}</span>` : ''}</li>`;
+    }).join('')}</ul></li>`).join('')}</ul>` : '';
+    // 다뤄 본 기술(stackTried): 주력은 아니지만 써 본 것 — 카드 아래 한 줄, 작고 흐리게
+    const tried = (pf.stackTried || []).map((it) => (typeof it === 'string' ? { name: it } : it));
+    const triedRow = tried.length ? `<div class="stk-tried"><p class="k">다뤄 본 기술</p><ul>${tried.map((s) => {
+      const ic = iconUrl(s.name);
+      return `<li>${ic ? `<img class="stk-ic" src="${esc(ic)}" alt="" width="16" height="16">` : ''}<span>${esc(s.name)}</span>${(s.sub || []).length ? `<small>${s.sub.map(esc).join(' · ')}</small>` : ''}</li>`;
+    }).join('')}</ul></div>` : '';
+    if (tiles || triedRow) out.push(sec('stack', t('en.skills'), t('page.stack'), '', tiles + triedRow, 'compact'));
+
+    // ④ 자기소개(profile.about[] 그대로)
+    // 머리말(profile.intro) 아래 항목마다 한 줄: 왼쪽 제목 / 오른쪽 본문(profile.about[]). 항목이 없으면 머리말만
+    const paras = (txt) => String(txt || '').split(/\n+/).filter((l) => l.trim()).map((l) => `<p>${inline(l)}</p>`).join('');
+    const about = (prof.about || []).filter((a) => a.title || a.text);
+    const aboutHtml = about.length ? `${prof.intro ? `<div class="ab-lead">${paras(prof.intro)}</div>` : ''}<ol class="ab-list">${about.map((a, i) => `<li><div class="ab-h"><span class="n">${pad2(i + 1)}</span><h3>${inline(a.title || '')}</h3></div><div class="ab-b">${paras(a.text)}</div></li>`).join('')}</ol>`
+      : prof.intro ? `<div class="about">${paras(prof.intro)}</div>` : '';
+    if (aboutHtml) out.push(sec('intro', 'ABOUT', '자기소개', '', aboutHtml, 'band compact'));
+
+
+    // ⑥ 연락처: 한 줄 — 이름 · 이메일 · 전화 · GitHub(인쇄에서는 주소까지)
+    const ctItems = [
+      prof.email && link({ href: `mailto:${prof.email}`, label: esc(prof.email), kind: 'mail' }),
+      prof.phone && `<a href="${esc(tel(prof.phone))}">${esc(prof.phone)}</a>`,
+      isUrl(prof.github) && link({ href: prof.github, label: esc(shortUrl(prof.github)) }),
+      ...profLinks.map((l) => link({ href: l.url, label: esc(l.label) })),
+    ].filter(Boolean);
+    out.push(`<footer id="contact" class="sec contact ct-line"><div class="wrap">
+      <p class="ct-row"><b class="ct-name">${esc(nameT)}</b>${ctItems.map((x) => `<span>${x}</span>`).join('')}<span class="print-only"><span class="url">${esc(PF.visibleUrl(''))}</span></span></p>
+    </div></footer>`);
+
+    const nav = [['#resume', '학력 및 활동', facts.length || acts.length], ['#glance', t('page.nav-projects'), cards.length], ['#stack', t('page.nav-stack'), tiles],
+      ['#intro', '자기소개', aboutHtml], ['#contact', t('page.nav-contact'), true]].filter((x) => x[0] && x[2]);
     root.innerHTML = `<header class="top no-print"><div class="wrap top-in">
         <a class="top-name" href="#cover">${esc(nameT)}</a>
-        <nav aria-label="절 이동"><ul>${nav.map(([id, label]) => `<li><a href="#${esc(id)}">${esc(label)}</a></li>`).join('')}</ul></nav>
+        <nav aria-label="절 이동"><ul>${nav.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></nav>
         <button type="button" class="btn primary pdf" data-pdf>${T('ui.pdf')}</button></div></header>
       <main id="main">${out.join('')}</main>`;
     root.querySelectorAll('img').forEach((i) => { if (!i.hasAttribute('loading')) i.loading = 'lazy'; i.decoding = 'async'; });
@@ -189,11 +273,6 @@
       <div class="fe-r"><ol class="flist">${rows}</ol></div></div></div>`;
   }
 
-  function projLinks(p) {
-    return [link({ href: PF.projectUrl(p.id), label: T('name.deck'), kind: 'page' }), link({ href: PF.docUrl(p.id), label: T('name.doc-short'), kind: 'page' }),
-      isUrl(p.links?.github) && link({ href: p.links.github, label: 'GitHub' }), isUrl(p.links?.video) && link({ href: p.links.video, label: T('name.video') })].filter(Boolean).join('');
-  }
-
   // 화면과 설명 짝 강조(마우스·키보드 포커스) + [PDF로 저장]
   function bind() {
     const pair = (el, on) => {
@@ -213,7 +292,7 @@
       b.disabled = false; b.textContent = label;
       window.print();
     });
-    addEventListener('beforeprint', () => eager());                    // Ctrl+P: 아직 받지 않은 그림을 바로 받기 시작(할 수 있는 만큼)
+    addEventListener('beforeprint', eager);                  // Ctrl+P: 아직 받지 않은 그림을 바로 받기 시작(할 수 있는 만큼)
   }
 
   const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });

@@ -12,7 +12,7 @@
     "name": "홍길동",
     "nameEn": "Gildong Hong",
     "headline": "구조를 설명할 줄 아는 유니티 클라이언트 개발자",
-    "intro": "profile.md 자기소개를 줄바꿈까지 그대로",
+    "about": [{ "title": "자기소개의 ### 제목", "text": "그 아래 본문, 문단은 줄바꿈 하나로" }],
     "email": "you@example.com",
     "github": "https://github.com/your-id",
     "links": [{ "label": "블로그", "url": "https://your-blog.example.com" }]
@@ -35,7 +35,7 @@
 
 | 필드 | 규칙 |
 |---|---|
-| `profile.*` | **`profile.md`에서만.** 자기소개(`intro`)는 고쳐 쓰지 않고 그대로 |
+| `profile.*` | **`profile.md`에서만.** 자기소개(`about[]`, `### 제목` 하나에 카드 하나)는 고쳐 쓰지 않고 그대로. 첫 `### ` 위의 글(머리말)은 `intro`에 줄바꿈까지 그대로 |
 | `profile.photo` | `profile.md`의 "프로필 사진" 경로(레포 루트 기준, 예 `images/profile.jpg`) 그대로. 없으면 넣지 않음(라이브러리 페이지 액자에 이니셜) |
 | `settings.layout` | `"project"` 또는 `"stack"` (profile.md `구성 방식`, 없으면 `"project"`) |
 | `settings.accent` | `#RRGGBB` 형식. 형식이 틀리면 `"#2F6FEB"` + 리포트에 알림 |
@@ -44,6 +44,13 @@
 | `skills[].evidence[].text` | "무엇을 만들었는지" 한 줄(40자 내외). 프로젝트 문서에 있는 사실만. 상위 범주로 묶었다면 **원문의 구체 용어**를 문장에 넣음 |
 | `skills[].evidence[].project` | 근거 프로젝트의 **폴더 이름** |
 | `projects` | 표시 순서대로 폴더 이름 배열. profile.md `프로젝트 순서`가 있으면 그 순서 |
+| `profile.role` | profile.md "직무(영문)" 그대로. 첫 화면 이름 아래 한 줄 |
+| `profile.phone` | profile.md "전화번호" 그대로. 없으면 넣지 않음 |
+| `cards[]` | profile.md `프로젝트 카드` 줄 순서대로 `{ "project": 폴더, "tags": [꼬리표를 " · "로 나눔], "role", "tech": [쉼표로 나눔] }`. "빈 칸" 줄은 `{ "empty": true }` |
+| `stackGroups[]` | profile.md `기술 스택 묶음` 줄마다 `{ "name": 묶음, "items": [{ "name": 핵심 기술, "sub": [괄호 안 기술] }] }`. 괄호가 없으면 `sub` 생략. "다뤄 봄" 줄은 빼고 |
+| `stackTried[]` | profile.md `기술 스택 묶음`의 "다뤄 봄" 줄, `stackGroups[].items[]`와 같은 모양 |
+| `resume.facts[]` | profile.md `학력 및 자격`의 `###` 칸마다 `{ "name": 칸 이름, "items": [{ "title": \| 왼쪽, "sub": \| 오른쪽 }] }`. 고쳐 쓰지 않고 그대로(`**글자**` 강조 표시도 그대로 두면 페이지가 굵게 그림) |
+| `resume.activities[]` | profile.md `활동`의 줄 `기간 \| 이름 \| 역할·주최`를 `{ "period", "title", "sub", "details": [하위 줄] }`로 그대로 |
 
 ## `data/projects/<폴더 이름>.json`
 
