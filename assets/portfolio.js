@@ -98,6 +98,9 @@
     //                                projects.html?p=<폴더>(<body data-view="projects">) = 그 프로젝트의 소개 + 기능 소개(p가 없으면 모든 프로젝트를 차례로)
     const VIEW = document.body.dataset.view || 'main';
     const HOME = 'index.html', DETAIL = 'projects.html';
+    // 위 막대: 페이지 사이 이동만 — 메인(index.html) · 프로젝트(projects.html), 지금 페이지는 표시
+    const pageNav = (cur) => `<nav aria-label="페이지 이동"><ul>${[['main', HOME, '메인'], ['projects', DETAIL, '프로젝트']]
+      .map(([k, href, label]) => `<li><a href="${href}"${k === cur ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul></nav>`;
     const rs = pf.resume || {};
     const facts = rs.facts || [];
     const acts = rs.activities || [];
@@ -117,27 +120,40 @@
     }).join('')}</ul>`;
 
     if (VIEW === 'projects') {
+      // 프로젝트 페이지: 언제나 프로젝트 하나(?p= 없으면 첫 프로젝트). 맨 위 프로젝트 목록 탭 · 화면 세로 가운데 양옆 ‹ › · 맨 아래 이전/다음 · 키보드 ← →
       const want = new URLSearchParams(location.search).get('p');
-      const list = want && byId[want] ? [byId[want]] : projects;
+      const cur = (want && byId[want]) || projects[0];
+      if (cur && want !== cur.id) try { history.replaceState(null, '', `${location.pathname}?p=${encodeURIComponent(cur.id)}${location.hash}`); } catch { /* 그대로 */ }
+      const list = cur ? [cur] : [];
       const one = list.length === 1 && projects.length > 1;
-      document.title = `${one ? list[0].title + ' · ' : ''}${prof.name ? prof.name + ' · ' : ''}프로젝트`;
+      document.title = `${cur ? cur.title + ' · ' : ''}${prof.name ? prof.name + ' · ' : ''}프로젝트`;
       const body = list.map((p) => {
         const j = projects.indexOf(p);
         return sec(`p-${p.id}`, t('page.project-no', { no: pad2(j + 1), total }), p.title, PF.teamLabel(p.team), projectIntro(p, btn, printUrls) + features(p), 'proj');
       }).join('');
-      // 다른 프로젝트로: 위 막대에 프로젝트 이름들(지금 것은 표시), 아래에 이전 · 다음
-      const navP = projects.map((p) => `<li><a href="${DETAIL}?p=${encodeURIComponent(p.id)}"${one && p === list[0] ? ' aria-current="page"' : ''}>${esc(p.title)}</a></li>`).join('');
+      const url = (p) => `${DETAIL}?p=${encodeURIComponent(p.id)}`;
+      const j = projects.indexOf(cur), prev = projects[j - 1], next = projects[j + 1];
+      const arrow = (p, dir) => p
+        ? `<a class="pt-arr ${dir}" href="${url(p)}" aria-label="${dir === 'prev' ? '이전' : '다음'} 프로젝트: ${esc(p.title)}" title="${esc(p.title)}">${dir === 'prev' ? '‹' : '›'}</a>`
+        : `<span class="pt-arr ${dir} off" aria-hidden="true">${dir === 'prev' ? '‹' : '›'}</span>`;
+      const tabs = one ? `<nav class="ptabs no-print" aria-label="프로젝트 목록"><div class="wrap">
+          <ol>${projects.map((p, i) => `<li><a href="${url(p)}"${p === cur ? ' aria-current="page"' : ''}><span class="n">${pad2(i + 1)}</span>${esc(p.title)}</a></li>`).join('')}</ol></div></nav>` : '';
+      const sides = one ? `<div class="pside no-print">${arrow(prev, 'prev')}${arrow(next, 'next')}</div>` : '';
       let pager = '';
       if (one) {
-        const j = projects.indexOf(list[0]), prev = projects[j - 1], next = projects[j + 1];
-        pager = `<nav class="pager no-print wrap" aria-label="이전 · 다음 프로젝트">${prev ? `<a href="${DETAIL}?p=${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>` : '<span></span>'}
-          <a href="${HOME}#glance">프로젝트 목록</a>${next ? `<a href="${DETAIL}?p=${encodeURIComponent(next.id)}">${esc(next.title)} →</a>` : '<span></span>'}</nav>`;
+        pager = `<nav class="pager no-print wrap" aria-label="이전 · 다음 프로젝트">${prev ? `<a href="${url(prev)}">← ${esc(prev.title)}</a>` : '<span></span>'}
+          <a href="${HOME}#glance">프로젝트 목록</a>${next ? `<a href="${url(next)}">${esc(next.title)} →</a>` : '<span></span>'}</nav>`;
+        addEventListener('keydown', (e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+          const to = e.key === 'ArrowLeft' ? prev : e.key === 'ArrowRight' ? next : null;
+          if (to) location.href = url(to);
+        });
       }
       root.innerHTML = `<header class="top no-print"><div class="wrap top-in">
           <a class="top-name" href="${HOME}">${esc(nameT)}</a>
-          <nav aria-label="프로젝트 이동"><ul><li><a href="${HOME}#glance">← 목록</a></li>${navP}</ul></nav>
+          ${pageNav('projects')}
           <button type="button" class="btn primary pdf" data-pdf>${T('ui.pdf')}</button></div></header>
-        <main id="main" class="detail-page">${body}${pager}</main>`;
+        <main id="main" class="detail-page">${tabs}${body}${pager}</main>${sides}`;
       root.querySelectorAll('img').forEach((i) => { if (!i.hasAttribute('loading')) i.loading = 'lazy'; i.decoding = 'async'; });
       info.sections = list.map((p) => `p-${p.id}`);
       info.projects = list.length;
@@ -170,7 +186,9 @@
       `<div class="fx">${facts.length ? `<div class="fx-c">${facts.map(fxG).join('')}</div>` : ''}${actHtml ? `<div class="fx-c">${actHtml}</div>` : ''}</div>`, 'compact'));
 
     // ②-2 프로젝트 카드: 누르면 projects.html?p=<폴더>(그 프로젝트의 소개 + 기능 소개)
-    if (cards.length) out.push(sec('glance', 'PROJECTS', '프로젝트', `${projects.length}개`, cardList, 'band compact'));
+    // 카드 아래 안내: 화면에서는 마우스 효과로 알 수 있지만 PDF에서는 모르므로 글로 알림(인쇄에는 웹 주소도)
+    const cardNote = `<p class="pc-note">카드를 누르면 프로젝트 상세 설명 웹 페이지로 이동합니다.<span class="pc-url"> · <span class="url">${esc(PF.visibleUrl(DETAIL))}</span></span></p>`;
+    if (cards.length) out.push(sec('glance', 'PROJECTS', '프로젝트', `${projects.length}개`, cardList + cardNote, 'band compact'));
 
     // ③ 기술 스택: 묶음마다 핵심 기술(아이콘 + 이름) 아래에 딸린 기술(sub)을 작은 글씨로
     const ICON = {
@@ -219,11 +237,9 @@
       <p class="ct-row"><b class="ct-name">${esc(nameT)}</b>${ctItems.map((x) => `<span>${x}</span>`).join('')}<span class="print-only"><span class="url">${esc(PF.visibleUrl(''))}</span></span></p>
     </div></footer>`);
 
-    const nav = [['#resume', '학력 및 활동', facts.length || acts.length], ['#glance', t('page.nav-projects'), cards.length], ['#stack', t('page.nav-stack'), tiles],
-      ['#intro', '자기소개', aboutHtml], ['#contact', t('page.nav-contact'), true]].filter((x) => x[0] && x[2]);
     root.innerHTML = `<header class="top no-print"><div class="wrap top-in">
         <a class="top-name" href="#cover">${esc(nameT)}</a>
-        <nav aria-label="절 이동"><ul>${nav.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></nav>
+        ${pageNav('main')}
         <button type="button" class="btn primary pdf" data-pdf>${T('ui.pdf')}</button></div></header>
       <main id="main">${out.join('')}</main>`;
     root.querySelectorAll('img').forEach((i) => { if (!i.hasAttribute('loading')) i.loading = 'lazy'; i.decoding = 'async'; });
@@ -236,11 +252,13 @@
     const meta = (p.meta || []).map((m) => `<div><dt>${esc(m.label)}</dt><dd>${inline(m.value)}</dd></div>`);
     if (p.team?.role) meta.push(`<div class="wide"><dt>${T('name.role')}</dt><dd>${inline(p.team.role)}</dd></div>`);
     const extra = (p.links?.extra || []).filter((l) => isUrl(l.url));
-    const btns = [btn(PF.projectUrl(p.id), T('name.deck'), 'page', 'btn primary'), btn(PF.docUrl(p.id), T('name.doc'), 'page'),
-      isUrl(p.links?.github) && btn(p.links.github, 'GitHub', 'external'), isUrl(p.links?.video) && btn(p.links.video, T('name.video'), 'external'),
+    // 버튼 순서: 시연 영상(강조) → 프로젝트 상세 문서 → 슬라이드 → GitHub. 영상이 없으면 상세 문서가 강조
+    const hasVideo = isUrl(p.links?.video);
+    const btns = [hasVideo && btn(p.links.video, T('name.video'), 'external', 'btn primary'), btn(PF.docUrl(p.id), T('name.doc'), 'page', hasVideo ? undefined : 'btn primary'),
+      btn(PF.projectUrl(p.id), T('name.deck'), 'page'), isUrl(p.links?.github) && btn(p.links.github, 'GitHub', 'external'),
       ...extra.map((l) => btn(l.url, esc(l.label), 'external'))].filter(Boolean);
-    const urls = [[t('name.deck'), PF.visibleUrl(PF.projectUrl(p.id)), PF.projectUrl(p.id), 'page'], [t('name.doc'), PF.visibleUrl(PF.docUrl(p.id)), PF.docUrl(p.id), 'page'],
-      isUrl(p.links?.github) && ['GitHub', shortUrl(p.links.github), p.links.github, 'external'], isUrl(p.links?.video) && [t('name.video'), shortUrl(p.links.video), p.links.video, 'external'],
+    const urls = [hasVideo && [t('name.video'), shortUrl(p.links.video), p.links.video, 'external'], [t('name.doc'), PF.visibleUrl(PF.docUrl(p.id)), PF.docUrl(p.id), 'page'],
+      [t('name.deck'), PF.visibleUrl(PF.projectUrl(p.id)), PF.projectUrl(p.id), 'page'], isUrl(p.links?.github) && ['GitHub', shortUrl(p.links.github), p.links.github, 'external'],
       ...extra.map((l) => [l.label, shortUrl(l.url), l.url, 'external'])].filter(Boolean);
     // 대표 이미지가 아직 없으면 같은 크기의 점선 자리(프로젝트 문서에 이미지를 넣고 다시 빌드하면 그 그림으로 바뀜)
     const cover = p.cover ? `<figure class="cover"><img src="${esc(PF.srcPath(p.id, p.cover))}" alt="${esc(p.title)} 대표 화면"></figure>`
@@ -293,6 +311,74 @@
       window.print();
     });
     addEventListener('beforeprint', eager);                  // Ctrl+P: 아직 받지 않은 그림을 바로 받기 시작(할 수 있는 만큼)
+    rail();
+    // 같은 페이지 안 링크(#절): 바로 뛰지 않고 부드럽게 스크롤. 주소의 #도 바꾸되 hashchange는 일으키지 않음(go()의 즉시 이동이 덮어쓰지 않게)
+    root.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const el = id ? document.getElementById(id) : null;
+      if (!el && id !== 'top') return;
+      e.preventDefault();
+      const y = el && id !== 'cover' ? el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) : 0;
+      glide(y);
+      try { history.pushState(null, '', id === 'top' ? `${location.pathname}${location.search}` : `#${encodeURIComponent(id)}`); } catch { /* 그대로 */ }
+    });
+  }
+
+  // 스르륵 스크롤: 직접 그림(브라우저의 smooth는 Windows '애니메이션 효과'를 끄면 바로 뛰어 버림 — 사용자가 움직임을 원함)
+  let glideId = 0;
+  function glide(to) {
+    const from = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    to = Math.max(0, Math.min(max, Math.round(to)));
+    const d = to - from, ms = Math.min(900, 380 + Math.abs(d) * 0.18), t0 = performance.now(), id = ++glideId;
+    if (!d) return;
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const stop = () => { glideId++; };
+    addEventListener('wheel', stop, { once: true, passive: true });       // 사용자가 휠을 굴리면 멈춤
+    addEventListener('touchstart', stop, { once: true, passive: true });
+    const step = (now) => {
+      if (id !== glideId) return;
+      const x = Math.min(1, (now - t0) / ms);
+      scrollTo({ top: from + d * ease(x), behavior: 'instant' });
+      if (x < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (id === glideId) { glideId++; scrollTo({ top: to, behavior: 'instant' }); } }, ms + 120);   // 그림이 멈춘 창(가려진 탭)에서도 끝 위치는 맞춤
+  }
+
+  // 오른쪽 바로 가기 칸(상세 문서의 오른쪽 칸과 같은 모양): 이 페이지의 절 목록 + 지금 보는 절 표시 + 맨 위로.
+  //   화면이 넓을 때만(본문 옆에 자리가 날 때, CSS가 정함). 인쇄·좁은 화면에서는 숨김
+  function rail() {
+    const view = document.body.dataset.view || 'main';
+    let items;
+    if (view === 'projects') {
+      const secs = [...root.querySelectorAll('main > section.proj')];
+      items = secs.length === 1
+        ? [[secs[0].id, '프로젝트 소개'], ...[...secs[0].querySelectorAll('.pcore[id]')].map((c) => [c.id, c.querySelector('.pc-h')?.textContent.trim() || '주요 기능'])]
+        : secs.map((x) => [x.id, x.querySelector('h2')?.textContent.trim() || x.id]);
+    } else {
+      items = [...root.querySelectorAll('main > section[id]:not(#cover), main > footer[id]')]
+        .map((x) => [x.id, x.querySelector('.sec-head h2')?.textContent.trim() || (x.id === 'contact' ? '연락처' : x.id)]);
+    }
+    if (items.length < 2) return;
+    const box = document.createElement('aside');
+    box.className = 'pf-rail no-print';
+    box.setAttribute('aria-label', '바로 가기');
+    box.innerHTML = `<div class="rail-card"><p class="rail-title">바로 가기</p><ol class="rail-list">${items.map(([id, label]) => `<li><a href="#${esc(id)}">${esc(label)}</a></li>`).join('')}</ol></div>
+      <div class="rail-card rail-misc"><a href="#top">맨 위로 ↑</a></div>`;
+    root.appendChild(box);
+    const links = [...box.querySelectorAll('.rail-list a')], els = items.map(([id]) => document.getElementById(id));
+    const mark = () => {
+      const line = innerHeight * 0.35;
+      let k = -1;
+      els.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) k = i; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = els.length - 1;   // 맨 아래: 마지막 절
+      links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
   }
 
   const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });

@@ -48,7 +48,7 @@
     mark('start');
     if (PF.isFile()) { deck.replaceChildren(PF.msgScene({ title: '로컬 서버로 열어 주세요', html: PF.FILE_HELP })); return; }
     const strings = PF.loadStrings();
-    const back = `<p>${link({ href: 'index.html', label: '← 포트폴리오로', kind: 'page' })}</p>`;
+    const back = `<p>${link({ href: id ? `projects.html?p=${encodeURIComponent(id)}` : 'projects.html', label: '← 프로젝트 목록', kind: 'same' })}</p>`;   // 돌아가기: 그 프로젝트의 프로젝트 페이지, 같은 탭
     if (!id) { info.errors.push('no-project: 주소에 ?p=<폴더 이름>이 없습니다'); deck.replaceChildren(PF.msgScene({ title: '프로젝트를 고르세요', html: `<p>주소 끝에 <code>?p=폴더이름</code>을 붙여 주세요.</p>${back}` })); return; }
     const pf = await PF.loadJSON('data/portfolio.json').catch(() => ({}));
     PF.applyTheme(pf.settings?.accent);
@@ -528,7 +528,7 @@
         <div class="en-mid"><div><h2 class="en-t">${esc(p.title)}</h2>${p.tagline ? `<p class="tagline">${inline(p.tagline)}</p>` : ''}${DOT}</div>
         <div class="en-links">${card(PF.t('en.techdoc'), PF.t('deck.end-doc'), PF.docUrl(p.id), 'page', PF.visibleUrl(PF.docUrl(p.id)), true)}
           ${ext.map((l) => card(PF.extEn(l), l.label, l.url, 'external', shortUrl(l.url))).join('')}
-          ${card(PF.t('en.portfolio'), PF.t('ui.back'), 'index.html', 'page', PF.visibleUrl(''))}</div></div>`;
+          ${card('PROJECTS', '← 프로젝트 목록', `projects.html?p=${encodeURIComponent(p.id)}`, 'same', PF.visibleUrl(`projects.html?p=${p.id}`))}</div></div>`;
       return band(s, auto);
     };
     return PF.guard(make(), PFScene.refUrl('end'), info.overflow);
