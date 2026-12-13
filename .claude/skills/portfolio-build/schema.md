@@ -49,7 +49,7 @@
 | `cards[]` | profile.md `프로젝트 카드` 줄 순서대로 `{ "project": 폴더, "tags": [꼬리표를 " · "로 나눔], "role", "tech": [쉼표로 나눔] }`. "빈 칸" 줄은 `{ "empty": true }` |
 | `stackGroups[]` | profile.md `기술 스택 묶음` 줄마다 `{ "name": 묶음, "items": [{ "name": 핵심 기술, "sub": [괄호 안 기술] }] }`. 괄호가 없으면 `sub` 생략. "다뤄 봄" 줄은 빼고 |
 | `stackTried[]` | profile.md `기술 스택 묶음`의 "다뤄 봄" 줄, `stackGroups[].items[]`와 같은 모양 |
-| `resume.facts[]` | profile.md `학력 및 자격`의 `###` 칸마다 `{ "name": 칸 이름, "items": [{ "title": \| 왼쪽, "sub": \| 오른쪽 }] }`. 고쳐 쓰지 않고 그대로(`**글자**` 강조 표시도 그대로 두면 페이지가 굵게 그림) |
+| `resume.facts[]` | profile.md `학력 및 자격`의 `###` 칸마다 `{ "name": 칸 이름, "items": [{ "title": \| 왼쪽, "sub": \| 오른쪽, "details"?: 두 칸 들여 쓴 아래 줄들 }] }`. 고쳐 쓰지 않고 그대로(`**글자**` 강조 표시도 그대로 두면 페이지가 굵게 그림) |
 | `resume.activities[]` | profile.md `활동`의 줄 `기간 \| 이름 \| 역할·주최`를 `{ "period", "title", "sub", "details": [하위 줄] }`로 그대로 |
 
 ## `data/projects/<폴더 이름>.json`

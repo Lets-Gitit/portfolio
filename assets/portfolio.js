@@ -162,7 +162,7 @@
     </div></div></section>`);
 
     // ② 학력 및 활동: 왼쪽 학력·장학 및 수상·자격·교육(resume.facts, 한 줄에 하나, **글자**는 강조) / 오른쪽 활동(resume.activities)
-    const fxG = (g) => `<div class="fx-g"><h3>${esc(g.name)}</h3><ul>${(g.items || []).map((it) => `<li><span class="fx-t">${inline(it.title).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</span>${it.sub ? `<span class="fx-s">${inline(it.sub)}</span>` : ''}</li>`).join('')}</ul></div>`;
+    const fxG = (g) => `<div class="fx-g"><h3>${esc(g.name)}</h3><ul>${(g.items || []).map((it) => `<li><span class="fx-t">${inline(it.title).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</span>${it.sub ? `<span class="fx-s">${inline(it.sub)}</span>` : ''}${(it.details || []).length ? `<ul class="tl-d fx-d">${it.details.map((d) => `<li>${inline(d)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></div>`;
     const actHtml = acts.length ? `<div id="activity" class="fx-g act"><h3>활동</h3><ol class="tl">${acts.map((it) => `<li>
       <p class="tl-p">${esc(it.period || '')}</p><div class="tl-b"><p class="tl-t">${inline(it.title)}</p>${it.sub ? `<p class="tl-s">${inline(it.sub)}</p>` : ''}
       ${(it.details || []).length ? `<ul class="tl-d">${it.details.map((d) => `<li>${inline(d)}</li>`).join('')}</ul>` : ''}</div></li>`).join('')}</ol></div>` : '';
@@ -176,7 +176,7 @@
     const ICON = {
       unity: 'devicon:unity/unity-original', 'c#': 'devicon:csharp/csharp-original', 'asp.net core': 'devicon:dotnetcore/dotnetcore-original',
       git: 'devicon:git/git-original', notion: 'devicon:notion/notion-original', 'jetbrains rider': 'devicon:rider/rider-original',
-      'unreal engine': 'devicon:unrealengine/unrealengine-original', 'c/c++': 'devicon:cplusplus/cplusplus-original', asana: 'si:asana', 'claude code': 'si:claude', codex: 'si9:openai', chatgpt: 'si9:openai',   // OpenAI 로고는 지금 Simple Icons에서 빠져 9.21.0판에서 받음
+      'unreal engine': 'devicon:unrealengine/unrealengine-original', 'c/c++': 'devicon:cplusplus/cplusplus-original', asana: 'si:asana', perforce: 'si:perforce', 'claude code': 'si:claude', codex: 'si9:openai', chatgpt: 'si9:openai',   // OpenAI 로고는 지금 Simple Icons에서 빠져 9.21.0판에서 받음
     };
     const iconUrl = (name) => {
       const k = ICON[String(name).toLowerCase()];

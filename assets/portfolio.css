@@ -203,11 +203,12 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
 .fx-c { display: grid; gap: 20px; align-content: start; }
 .fx-c + .fx-c { padding-top: 22px; border-top: 1px solid var(--line); }
 .fx-g h3 { font-size: 16.5px; font-weight: 800; letter-spacing: .02em; color: var(--accent-ink); margin-bottom: 8px; }
-.fx-g > ul li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 4px 0 4px 14px; position: relative; }
-.fx-g > ul li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-ink); }
+.fx-g > ul > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 4px 0 4px 14px; position: relative; }
+.fx-g > ul > li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-ink); }
 .fx-t { font-size: 15.5px; font-weight: 600; color: var(--ink); }
 .fx-t b { font-weight: 900; color: var(--accent-ink); }
 .fx-s { font-size: 13px; color: var(--muted); }
+.fx-d { flex-basis: 100%; margin-top: 3px; }
 .tl > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .tl > li:last-child { border-bottom: 0; }
 .tl-p { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -219,7 +220,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
 
 @media (min-width: 760px) {
   .banner { grid-template-columns: minmax(0, 1fr) clamp(220px, 30%, 340px); }
-  .bn-r { display: grid; place-items: center; padding: 22px 0; background: var(--banner-2, color-mix(in srgb, var(--accent) 12%, var(--paper)));
+  .bn-r { display: grid; place-items: center; padding: 22px 0 22px 16%; background: var(--banner-2, color-mix(in srgb, var(--accent) 12%, var(--paper)));
           border-radius: 46% 0 0 46% / 100% 0 0 100%; margin-left: -40px; order: 0; }
   .bn-r .hero-ph { width: clamp(116px, 11vw, 140px); }
   .hero-ph { width: clamp(116px, 11vw, 140px); }
@@ -353,11 +354,11 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
   /* 어두운 화면 토큰 → 밝은 인쇄 토큰. 강조색은 PF.applyTheme가 html에 직접 넣으므로 !important로 '-p' 값을 씀 */
   /* 밝은 테마(theme.css의 --t-*)가 있으면 그 색 그대로 — 화면과 같은 색으로 인쇄 */
   :root { --ink: var(--t-ink, #20233A); --body: var(--t-body, #3B3F57); --muted: var(--t-muted, #5C6178); --line: var(--t-line, #E7E9F4); --line-2: var(--t-line-2, #D5D8E6);
-          --paper: #FFFFFF; --tint: #F7F8FC; --surface: #FFFFFF; --surface-2: #F7F8FC; color-scheme: light;
+          --paper: var(--t-bg, #FFFFFF); --tint: #F7F8FC; --surface: var(--t-surface, #FFFFFF); --surface-2: #F7F8FC; color-scheme: light;
           --accent-ink: var(--accent-ink-p, #2557B7) !important; --accent-fill: var(--accent-fill-p, var(--accent)) !important;
           --accent-soft: var(--accent-soft-p, #ECF2FD) !important; }
   html { scroll-behavior: auto; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }  /* 인쇄 창의 [배경 그래픽]을 꺼도 판·띠·카드 색이 나오게 */
-  html, body { background: var(--paper) !important; }
+  html, body { background: var(--paper) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   main { padding: 0 12mm 8mm; }
   .no-print, .top, .skip-link, .pf-newtab-icon, .pf-newtab-sr { display: none !important; }
   .print-only { display: block; }
@@ -434,7 +435,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
   .hero.home { padding: 0; }
   .banner { grid-template-columns: minmax(0, 1fr) 46mm; break-inside: avoid; border-radius: 8pt; background: var(--banner-1, #F3D9CC) !important; }
   .bn-l { padding: 10pt 12pt; }
-  .bn-r { order: 0; display: grid; place-items: center; padding: 6pt 0; background: var(--banner-2, #F8E9E0) !important; border-radius: 46% 0 0 46% / 100% 0 0 100%; }
+  .bn-r { order: 0; display: grid; place-items: center; padding: 6pt 0 6pt 16%; background: var(--banner-2, #F8E9E0) !important; border-radius: 46% 0 0 46% / 100% 0 0 100%; }
   .hero-ph { width: 24mm; box-shadow: none; border-width: 1px; }
   .hero.home h1 { font-size: 24pt; }
   .bn-role { font-size: 11pt; margin-top: 3pt; } .hero.home .headline { font-size: 9.5pt; margin-top: 3pt; }
@@ -467,7 +468,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
   .fx { grid-template-columns: 1fr 1fr; gap: 8pt 16pt; } .fx-c { gap: 6pt; }
   .fx-c + .fx-c { padding: 0 0 0 12pt; border-top: 0; border-left: 1px solid var(--line); }
   .fx-g h3 { font-size: 10pt; margin-bottom: 3pt; }
-  .fx-g > ul li { padding: 1.5pt 0 1.5pt 9pt; } .fx-t { font-size: 9pt; } .fx-s { font-size: 8pt; }
+  .fx-g > ul > li { padding: 1.5pt 0 1.5pt 9pt; } .fx-t { font-size: 9pt; } .fx-s { font-size: 8pt; }
   .tl > li { padding: 4pt 0; break-inside: avoid; }
   .tl-p { font-size: 8pt; } .tl-t { font-size: 10pt; } .tl-s { font-size: 8pt; }
   .tl-d { margin-top: 2pt; gap: 1pt; } .tl-d li { font-size: 8.5pt; }
