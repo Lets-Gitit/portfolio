@@ -65,7 +65,7 @@ AI가 빠르게 만들어 주는 만큼, 무엇을 만들지 정하고 결과를
 - 1-hive-purge | 3D 액션 슈터 · 4명 · 2주 | 팀장 + 보스·라운드 개발 | NavMesh, TSV 데이터 표, Asana
 - 3-Thief | 2D 탑다운 · 온라인 멀티 · 4명 · 2주 | 팀장 + 서버·네트워크 개발 | ASP.NET Core, WebSocket, SemaphoreSlim
 - 0-super-phage | 2D 탑뷰 · 개인 · 2주 | 기획·개발·에셋 제작 전담 | Rigidbody2D, Input System, URP
-- 빈 칸
+- 5-office-escape | VR 잠입 · 개인 · 1일 | 기획·레벨 배치·플레이 검증·AI 작업 지시 | XR Interaction Toolkit, OpenXR, Meta Quest 3S
 
 ## 기술 스택 묶음
 
@@ -119,5 +119,5 @@ AI가 빠르게 만들어 주는 만큼, 무엇을 만들지 정하고 결과를
   <!-- project = 프로젝트 중심 (프로젝트가 여러 개일 때) / stack = 기술 스택 중심 (특정 기술을 강조할 때) · 지금의 덱에는 아직 반영되지 않습니다(장면 순서 고정) -->
 - 강조색: #2F6FEB
   <!-- 버튼·링크·태그에 쓰이는 색 하나. 예) #2F6FEB 블루, #0F9D76 그린, #D9480F 오렌지, #7048E8 퍼플 -->
-- 프로젝트 순서: 1-hive-purge, 3-Thief, 0-super-phage
+- 프로젝트 순서: 1-hive-purge, 3-Thief, 0-super-phage, 5-office-escape
   <!-- 비워 두면 src/ 폴더 이름 순서. 바꾸려면 폴더 이름을 쉼표로: 2-Yggdrasil, 1-action-platformer -->

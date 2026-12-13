@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25",
+  "generatedAt": "2026-12-14",
   "profile": {
     "name": "이찬영",
     "nameEn": "ChanYoung Lee",
@@ -75,7 +75,18 @@
       ]
     },
     {
-      "empty": true
+      "project": "5-office-escape",
+      "tags": [
+        "VR 잠입",
+        "개인",
+        "1일"
+      ],
+      "role": "기획·레벨 배치·플레이 검증·AI 작업 지시",
+      "tech": [
+        "XR Interaction Toolkit",
+        "OpenXR",
+        "Meta Quest 3S"
+      ]
     }
   ],
   "resume": {
@@ -245,6 +256,10 @@
         {
           "text": "호스트가 네 명의 입력을 합쳐 `Rigidbody2D`로 차 한 대를 움직이는 협동 운전",
           "project": "3-Thief"
+        },
+        {
+          "text": "`XRGrabInteractable`을 상속해 그립을 놓으면 떨어져 들키는 VR 리모컨 구현",
+          "project": "5-office-escape"
         }
       ]
     },
@@ -278,6 +293,7 @@
   "projects": [
     "1-hive-purge",
     "3-Thief",
-    "0-super-phage"
+    "0-super-phage",
+    "5-office-escape"
   ]
 }
