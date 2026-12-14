@@ -65,7 +65,7 @@ AI가 빠르게 만들어 주는 만큼, 무엇을 만들지 정하고 결과를
 - 1-hive-purge | 3D 액션 슈터 · 4명 · 2주 | 팀장 + 보스·라운드 개발 | NavMesh, TSV 데이터 표, Asana
 - 3-Thief | 2D 탑다운 · 온라인 멀티 · 4명 · 2주 | 팀장 + 서버·네트워크 개발 | ASP.NET Core, WebSocket, SemaphoreSlim
 - 0-super-phage | 2D 탑뷰 · 개인 · 2주 | 기획·개발·에셋 제작 전담 | Rigidbody2D, Input System, URP
-- 5-office-escape | VR 잠입 · 개인 · 1일 | 기획·레벨 배치·플레이 검증·AI 작업 지시 | XR Interaction Toolkit, OpenXR, Meta Quest 3S
+- 5-office-escape | VR 잠입 · 개인 · 1일 | 기획·레벨 배치·플레이 검증·AI 활용 | XR Interaction Toolkit, OpenXR, Meta Quest 3S
 
 ## 기술 스택 묶음
 

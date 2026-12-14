@@ -3,10 +3,10 @@
   "schemaVersion": 2,
   "doc": "프로젝트문서.md",
   "title": "퇴근하겠습니다!",
-  "tagline": "1인용 VR 잠입 게임을 기획하고, AI(Codex)를 활용해 Meta Quest 3S에서 플레이할 수 있게 만든 과정",
+  "tagline": "1인용 VR 잠입 게임을 기획하고, AI를 활용해 Meta Quest 3S에서 플레이할 수 있게 만든 과정",
   "pitch": "부장님 눈을 피해 정시 퇴근하는 VR 잠입 게임",
   "cover": "images/cover.png",
-  "team": { "type": "solo", "size": "1인", "role": "기획, 레벨 배치, 플레이 검증, AI 작업 지시" },
+  "team": { "type": "solo", "size": "1인", "role": "기획, 레벨 배치, 플레이 검증, AI 활용" },
   "meta": [
     { "label": "장르", "value": "1인용 VR 잠입 · 시간 제한 탈출" },
     { "label": "기간", "value": "1일" },
@@ -21,7 +21,7 @@
     "extra": []
   },
   "intent": {
-    "text": "버튼 하나로 끝나는 잠입이 아니라, 서랍을 살살 당기고 몸을 낮추고 고개를 돌려 눈치를 보는 행동을 직접 하게 하는 것이 VR이 줄 수 있는 실감이라고 생각했습니다. 그 실감을 일상에서 공감할 수 있는 조마조마한 순간, 퇴근 직전 부장님 몰래 빠져나가는 상황에 담았습니다.",
+    "text": "서랍을 살살 당기고 몸을 낮추고 고개를 돌려 눈치를 보는 행동을 직접 하게 하는 것이 VR이 줄 수 있는 실감이라고 생각했습니다. 그 실감을 일상에서 공감할 수 있는 조마조마한 순간, 퇴근 직전 부장님 몰래 빠져나가는 상황에 담았습니다.",
     "verbatim": true
   },
   "highlights": [
@@ -88,7 +88,7 @@
     "chapters": [
       { "key": "overview", "title": "개요", "sectionPath": ["1. 개요"] },
       { "key": "play", "title": "플레이", "sectionPath": ["2. 플레이"] },
-      { "key": "structure", "title": "구조 — XR Interaction Toolkit 위에 올린 게임 규칙", "sectionPath": ["3. 구조 — XR Interaction Toolkit 위에 올린 게임 규칙"] },
+      { "key": "structure", "title": "구조 — XRI 위에 올린 게임 규칙", "sectionPath": ["3. 구조 — XRI 위에 올린 게임 규칙"] },
       { "key": "boss", "title": "부장님은 어떻게 나를 찾는가", "sectionPath": ["4. 부장님은 어떻게 나를 찾는가"] },
       { "key": "grab", "title": "손으로 잡는 세 물건", "sectionPath": ["5. 손으로 잡는 세 물건"] },
       { "key": "body", "title": "VR 속 플레이어의 몸", "sectionPath": ["6. VR 속 플레이어의 몸"] },
@@ -99,12 +99,12 @@
       {
         "key": "summary", "chapter": "overview", "layout": "overview", "tab": "개요",
         "title": { "text": "1. 개요", "verbatim": true },
-        "lead": { "text": "금요일 17:59, 부장님이 자기 일을 넘길 사람을 찾고 있습니다.", "verbatim": true },
+        "lead": { "text": "금요일 17:59, 부장님이 자기 일을 넘길 사람을 찾고 있습니다.", "verbatim": false },
         "sectionPath": ["1. 개요"],
         "points": [
           { "label": "", "text": "플레이어는 1분 안에 책상 서랍에서 사원증을 꺼내고, 부장님 몰래 출입문 인식기에 찍은 뒤 문을 통과해야 합니다.", "verbatim": true },
-          { "label": "", "text": "목표한 경험은 \"서두르면 소리가 나고, 소리를 내면 숨느라 시간을 잃는 긴장 속에서 정시 퇴근에 성공하는 경험\"입니다.", "verbatim": true },
-          { "label": "", "text": "이번 작업에서 기획서와 레벨 배치, 플레이 검증, 모든 결정은 제가 맡고, 구현은 AI(Codex)에게 맡겼습니다.", "verbatim": true }
+          { "label": "", "text": "목표한 경험은 \"서두르면 소리가 나고, 소리를 내면 숨느라 시간을 잃는 긴장 속에서 무사히 탈출에 성공하는 경험\"입니다.", "verbatim": true },
+          { "label": "", "text": "Quest 3S에서 직접 플레이해 보고 무엇을 남기고 바꿀지 정하는 것은 제가 주도했습니다.", "verbatim": true }
         ],
         "visuals": [
           { "kind": "image", "src": "images/cover.png", "w": 2559, "h": 1439, "sectionPath": ["퇴근하겠습니다! — 부장님 눈을 피해 정시 퇴근하는 VR 잠입 게임"], "caption": { "text": "칸막이 뒤에 몸을 낮추고 고개를 기울여 자리에 앉은 부장님을 엿보는 장면", "verbatim": true } }
@@ -121,7 +121,7 @@
           { "label": "", "text": "리모컨은 그립을 계속 쥐고 있어야 하고, 놓치면 바닥에 떨어지는 소리에 들킵니다.", "verbatim": true },
           { "label": "", "text": "이때부터 7초가 출입문을 지날 시간입니다.", "verbatim": true }
         ],
-        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "flowchart LR" } ]
+        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "---" } ]
       },
       {
         "key": "rounds", "chapter": "play", "layout": "full", "tab": "흐름",
@@ -139,23 +139,22 @@
         "lead": { "text": "그래서 숫자는 그대로 두고 시간이 흐르는 속도를 바꿨습니다.", "verbatim": true },
         "sectionPath": ["2. 플레이", "2.3 시계는 1분, 실제로는 90초"],
         "points": [
-          { "label": "", "text": "프린터 단계를 넣고 나니 60초가 촉박해졌습니다.", "verbatim": true },
+          { "label": "", "text": "프린터 단계를 추가하고 나니 60초가 촉박해졌습니다.", "verbatim": true },
           { "label": "", "text": "게임 속 1초를 실제 1.5초로 두어, 시계는 01:00부터 줄어들지만 실제로는 90초가 주어집니다.", "verbatim": true },
-          { "label": "", "text": "느리게 흐르는 것은 손목시계뿐입니다.", "verbatim": true }
+          { "label": "", "text": "느리게 흐르는 것은 보여지는 손목시계뿐입니다.", "verbatim": true }
         ],
         "visuals": [ { "kind": "code", "n": 1, "fp": "const float SecondsPerClockSecond = 1.5f;" } ]
       },
       {
         "key": "arch", "chapter": "structure", "layout": "visual", "tab": "구조",
-        "title": { "text": "3. 구조 — XR Interaction Toolkit 위에 올린 게임 규칙", "verbatim": true },
+        "title": { "text": "3. 구조 — XRI 위에 올린 게임 규칙", "verbatim": true },
         "lead": { "text": "잡는 것은 XRI에 맡기고, 그 결과로 무엇이 일어나는지는 게임 클래스가 정합니다.", "verbatim": false },
-        "sectionPath": ["3. 구조 — XR Interaction Toolkit 위에 올린 게임 규칙"],
+        "sectionPath": ["3. 구조 — XRI 위에 올린 게임 규칙"],
         "points": [
           { "label": "", "text": "양손은 손이 닿은 물체만 잡는 `XRDirectInteractor`이고, 잡을 수 있는 물체는 서랍 손잡이·사원증·리모컨 세 가지입니다(→ 5장).", "verbatim": true },
-          { "label": "", "text": "소음과 발각은 모두 `OfficeRun.ReportNoise`와 `OfficeRun.Caught` 두 곳을 거칩니다.", "verbatim": true },
-          { "label": "", "text": "Quest 3S와는 OpenXR로 연결합니다.", "verbatim": true }
+          { "label": "", "text": "소음과 발각은 모두 `OfficeRun.ReportNoise`와 `OfficeRun.Caught` 두 곳을 거칩니다.", "verbatim": true }
         ],
-        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "classDiagram" } ]
+        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "---" } ]
       },
       {
         "key": "boss-state", "chapter": "boss", "layout": "visual", "tab": "흐름",
@@ -167,7 +166,7 @@
           { "label": "", "text": "그래서 일어나는 1.2초 동안 의자가 뒤로 밀리고, 팔을 책상으로 뻗어 짚는 자세가 나옵니다.", "verbatim": false },
           { "label": "", "text": "이 1.2초가 숨을 시간이고, 플레이어가 고개를 돌려 부장님을 직접 살펴야 하는 이유입니다.", "verbatim": true }
         ],
-        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "stateDiagram-v2" } ]
+        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "---" } ]
       },
       {
         "key": "boss-search", "chapter": "boss", "layout": "code", "tab": "구현",
@@ -311,12 +310,12 @@
       {
         "key": "ai-collab", "chapter": "ai", "layout": "overview", "tab": "",
         "title": { "text": "8. AI 협업", "verbatim": true },
-        "lead": { "text": "코드와 임시 에셋, 씬 구성은 AI(Codex)가 만들었습니다.", "verbatim": true },
+        "lead": { "text": "코드와 임시 에셋, 씬 구성은 AI를 활용해 만들었습니다.", "verbatim": true },
         "sectionPath": ["8. AI 협업"],
         "points": [
-          { "label": "맡긴 것과 내가 정한 것", "text": "기획서와 판단 기준은 제가 주었고, 오브젝트 배치(프린터와 문 위치는 씬에서 직접 옮김), 조작 방식, 수치 조정은 제가 정했습니다.", "verbatim": true },
-          { "label": "확인 방법", "text": "잡기 버튼(그립과 트리거), 앉았을 때의 눈높이, 문 앞 발소리 판정은 모두 실기기 플레이에서 찾았고, 그것을 기준으로 수정을 지시했습니다.", "verbatim": true },
-          { "label": "잘 된 것", "text": "프린터 단계는 바로 만들게 하지 않고 \"기능 정리부터\" 하게 해서, 버튼 배정과 연출을 구현 전에 맞출 수 있었습니다.", "verbatim": true },
+          { "label": "AI를 활용한 것과 내가 정한 것", "text": "기획서와 판단 기준은 제가 주었고, 오브젝트 배치(프린터와 문 위치는 씬에서 직접 옮김), 조작 방식, 수치 조정은 제가 정했습니다.", "verbatim": true },
+          { "label": "확인 방법", "text": "잡기 버튼(그립과 트리거), 앉았을 때의 눈높이, 문 앞 발소리 판정은 모두 실기기 플레이에서 찾았고, 그것을 기준으로 수정 방향을 정했습니다.", "verbatim": true },
+          { "label": "잘 된 것", "text": "프린터 단계는 바로 만들지 않고 AI와 \"기능 정리부터\" 해서, 버튼 배정과 연출을 구현 전에 맞출 수 있었습니다.", "verbatim": true },
           { "label": "안 된 것", "text": "리모컨 문제의 원인을 마우스 고장으로 성급하게 짚었습니다.", "verbatim": true }
         ],
         "visuals": []
