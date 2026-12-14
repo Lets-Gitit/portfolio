@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "doc": "프로젝트문서.md",
   "title": "퇴근하겠습니다!",
-  "tagline": "1인용 VR 잠입 게임을 기획하고, AI를 활용해 Meta Quest 3S에서 플레이할 수 있게 만든 과정",
+  "tagline": "금요일 17:59, 1분 안에 사원증을 챙겨 부장님 몰래 사무실을 빠져나가는 VR 잠입 게임",
   "pitch": "부장님 눈을 피해 정시 퇴근하는 VR 잠입 게임",
   "cover": "images/cover.png",
   "team": {
@@ -229,8 +229,8 @@
           },
           {
             "label": "",
-            "text": "Quest 3S에서 직접 플레이해 보고 무엇을 남기고 바꿀지 정하는 것은 제가 주도했습니다.",
-            "verbatim": true
+            "text": "Quest 3S에서 직접 플레이해 보고 무엇을 남기고 바꿀지 정하는 과정을 주도했습니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -284,8 +284,8 @@
           },
           {
             "label": "",
-            "text": "처음 온 플레이어가 이 버튼을 누르기를 바라고 둔 함정으로, 누르면 부장님이 곧바로 이쪽을 봐서 들킵니다.",
-            "verbatim": true
+            "text": "빨간 버튼은 처음 온 플레이어가 누르기를 바라고 둔 함정으로, 누르면 부장님이 곧바로 이쪽을 봐서 들킵니다.",
+            "verbatim": false
           },
           {
             "label": "",
@@ -294,8 +294,8 @@
           },
           {
             "label": "",
-            "text": "이때부터 7초가 출입문을 지날 시간입니다.",
-            "verbatim": true
+            "text": "리모콘을 누르고 나서부터 7초간이 출입문을 지날 시간입니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -358,8 +358,8 @@
           "verbatim": true
         },
         "lead": {
-          "text": "그래서 숫자는 그대로 두고 시간이 흐르는 속도를 바꿨습니다.",
-          "verbatim": true
+          "text": "숫자는 그대로 두고 시간이 흐르는 속도를 바꿨습니다.",
+          "verbatim": false
         },
         "sectionPath": [
           "2. 플레이",
@@ -378,8 +378,8 @@
           },
           {
             "label": "",
-            "text": "느리게 흐르는 것은 손목시계에 보이는 시간뿐입니다.",
-            "verbatim": true
+            "text": "손목시계에 보이는 시간은 60초로 두어, 유저는 여전히 1분을 체감합니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -446,18 +446,18 @@
         "points": [
           {
             "label": "",
-            "text": "큰 소리는 바로 실패가 아니라, 부장님을 일으켜 수색을 앞당깁니다.",
-            "verbatim": true
+            "text": "소리가 나도 바로 실패 처리되지 않고, 부장님을 일으켜 주변을 둘러보게 합니다.",
+            "verbatim": false
           },
           {
             "label": "",
-            "text": "그래서 일어나는 1.2초 동안 의자가 뒤로 밀리고, 팔을 책상으로 뻗어 짚는 자세가 나옵니다.",
+            "text": "부장님이 일어나는 1.2초 동안 의자가 뒤로 밀리고, 팔을 책상으로 뻗어 짚는 자세가 나옵니다. 이후 시야 판정이 시작됩니다.",
             "verbatim": false
           },
           {
             "label": "",
             "text": "이 1.2초가 숨을 시간이고, 플레이어가 고개를 돌려 부장님을 직접 살펴야 하는 이유입니다.",
-            "verbatim": true
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -535,13 +535,13 @@
         "points": [
           {
             "label": "",
-            "text": "그래서 위 세 수치를 모두 넉넉한 판정 쪽으로 바꿨습니다.",
-            "verbatim": true
+            "text": "기획 의도에 따라 위 세 수치를 모두 넉넉한 판정 쪽으로 바꿨습니다.",
+            "verbatim": false
           },
           {
             "label": "",
-            "text": "그래서 시간을 5초에서 7초로 늘리고, 그동안은 소음과 발각 판정을 모두 끄고 `ReportNoise`와 `Caught` 두 곳에 같은 조건을 걸었습니다.",
-            "verbatim": true
+            "text": "시간을 5초에서 7초로 늘리고, 그동안은 소음과 발각 판정을 모두 끄고 `ReportNoise`와 `Caught` 두 곳에 같은 조건을 걸었습니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -587,8 +587,8 @@
           },
           {
             "label": "",
-            "text": "기획서의 \"서랍을 살살 열어\"가 손을 천천히 당기는 동작 그대로 판정됩니다.",
-            "verbatim": true
+            "text": "실제로 컨트롤러를 움직이는 속도가 손을 천천히 당기는 동작 그대로 반영됩니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -716,8 +716,8 @@
           },
           {
             "label": "이유",
-            "text": "몰래 다가가 손을 뻗어 직접 잡는 긴장감과 실감을 주려는 원래 의도와 맞지 않았기에 Direct로 두었습니다.",
-            "verbatim": true
+            "text": "몰래 다가가 손을 뻗어 직접 잡는 긴장감과 실감을 주기위해 Direct로 두었습니다.",
+            "verbatim": false
           },
           {
             "label": "",
@@ -726,8 +726,8 @@
           },
           {
             "label": "",
-            "text": "XRI가 VR과 똑같이 `selectEntered`·`selectExited`를 내므로, 서랍·사원증·리모컨 코드는 VR인지 PC인지 모릅니다.",
-            "verbatim": true
+            "text": "XRI가 VR과 똑같이 `selectEntered`·`selectExited`를 내므로, 서랍·사원증·리모컨 코드는 VR인지 PC인지 구분할 필요가 없습니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
