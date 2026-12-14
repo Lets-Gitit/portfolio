@@ -6,15 +6,41 @@
   "tagline": "1인용 VR 잠입 게임을 기획하고, AI를 활용해 Meta Quest 3S에서 플레이할 수 있게 만든 과정",
   "pitch": "부장님 눈을 피해 정시 퇴근하는 VR 잠입 게임",
   "cover": "images/cover.png",
-  "team": { "type": "solo", "size": "1인", "role": "기획, 레벨 배치, 플레이 검증, AI 활용" },
+  "team": {
+    "type": "solo",
+    "size": "1인",
+    "role": "기획, 레벨 배치, 플레이 검증, AI 활용"
+  },
   "meta": [
-    { "label": "장르", "value": "1인용 VR 잠입 · 시간 제한 탈출" },
-    { "label": "기간", "value": "1일" },
-    { "label": "인원", "value": "개인 프로젝트" },
-    { "label": "환경", "value": "Unity 6000.3.15f1 (URP) · XR Interaction Toolkit 3.5 · OpenXR · Codex(OpenAI)" },
-    { "label": "기기", "value": "Meta Quest 3S (Android)" }
+    {
+      "label": "장르",
+      "value": "1인용 VR 잠입 · 시간 제한 탈출"
+    },
+    {
+      "label": "기간",
+      "value": "1일"
+    },
+    {
+      "label": "인원",
+      "value": "개인 프로젝트"
+    },
+    {
+      "label": "환경",
+      "value": "Unity 6000.3.15f1 (URP) · XR Interaction Toolkit 3.5 · OpenXR · Codex(OpenAI)"
+    },
+    {
+      "label": "기기",
+      "value": "Meta Quest 3S (Android)"
+    }
   ],
-  "tags": ["Unity 6.3", "C#", "XR Interaction Toolkit", "OpenXR", "Meta Quest 3S", "Codex"],
+  "tags": [
+    "Unity 6.3",
+    "C#",
+    "XR Interaction Toolkit",
+    "OpenXR",
+    "Meta Quest 3S",
+    "Codex"
+  ],
   "links": {
     "github": "https://github.com/KooHoo-Dev/3rd-xr-project-Lets-Gitit",
     "video": "https://www.youtube.com/watch?v=f-EpGI12j5Q",
@@ -39,7 +65,12 @@
       "how": "손잡이는 `XRSimpleInteractable`로 두고 `selectEntered`·`selectExited`로 잡았다는 사실과 잡은 손만 받고, 잡은 손의 잡기 지점(`GetAttachTransform`)을 책상 기준 앞뒤 값으로 바꿔 서랍을 연다. 같은 값으로 당기는 속도를 재 초당 0.52m보다 빠르면 소음을 알린다.",
       "why": "`XRGrabInteractable`로 잡게 하면 손을 따라 움직이는 것은 쉽지만, 열리는 범위를 막고 당기는 속도를 재려면 결국 서랍 위치를 따로 계산해야 했다.",
       "section": "5.1 서랍 — 잡기만 받고, 움직임은 직접 계산",
-      "image": null
+      "image": {
+        "src": "images/drawer.gif",
+        "w": 800,
+        "h": 450,
+        "caption": "손잡이를 잡고 천천히 당겨 서랍 안의 사원증이 드러나는 장면"
+      }
     },
     {
       "title": "눈높이 — 카메라 대신 추적 공간을 옮긴다",
@@ -69,7 +100,38 @@
       "section": "7.1 우클릭을 누르고 있는데 리모컨이 떨어지던 문제"
     }
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "images/gameplay.gif",
+      "caption": "서랍에서 사원증을 챙기고 리모컨으로 예약 출력한 뒤 사원증을 찍고 퇴근하기까지 한 판",
+      "w": 640,
+      "h": 360
+    },
+    {
+      "src": "images/printer.png",
+      "caption": "프린터 정면의 빨간 출력 버튼과 그 아래 회색 리모컨",
+      "w": 1096,
+      "h": 736
+    },
+    {
+      "src": "images/boss-search.gif",
+      "caption": "부장님이 의자를 밀고 책상을 짚고 일어나 사무실을 둘러보는 장면",
+      "w": 520,
+      "h": 390
+    },
+    {
+      "src": "images/drawer.gif",
+      "caption": "손잡이를 잡고 천천히 당겨 서랍 안의 사원증이 드러나는 장면",
+      "w": 800,
+      "h": 450
+    },
+    {
+      "src": "images/hud.png",
+      "caption": "칸막이 앞에서도 가려지지 않고 보이는 대사와 시계",
+      "w": 1662,
+      "h": 777
+    }
+  ],
   "retro": {
     "achieved": [
       "Quest 3S에서 직접 플레이해 보니 서랍 레일과 발소리, 부장님이 일어서는 순간이 만드는 긴장은 의도대로 생겼다.",
@@ -87,215 +149,797 @@
   },
   "deck": {
     "chapters": [
-      { "key": "overview", "title": "개요", "sectionPath": ["1. 개요"] },
-      { "key": "play", "title": "플레이", "sectionPath": ["2. 플레이"] },
-      { "key": "structure", "title": "구조 — XRI 위에 올린 게임 규칙", "sectionPath": ["3. 구조 — XRI 위에 올린 게임 규칙"] },
-      { "key": "boss", "title": "부장님은 어떻게 나를 찾는가", "sectionPath": ["4. 부장님은 어떻게 나를 찾는가"] },
-      { "key": "grab", "title": "손으로 잡는 세 물건", "sectionPath": ["5. 손으로 잡는 세 물건"] },
-      { "key": "body", "title": "VR 속 플레이어의 몸", "sectionPath": ["6. VR 속 플레이어의 몸"] },
-      { "key": "issues", "title": "만들며 생긴 문제", "sectionPath": ["7. 만들며 생긴 문제"] }
+      {
+        "key": "overview",
+        "title": "개요",
+        "sectionPath": [
+          "1. 개요"
+        ]
+      },
+      {
+        "key": "play",
+        "title": "플레이",
+        "sectionPath": [
+          "2. 플레이"
+        ]
+      },
+      {
+        "key": "structure",
+        "title": "구조 — XRI 위에 올린 게임 규칙",
+        "sectionPath": [
+          "3. 구조 — XRI 위에 올린 게임 규칙"
+        ]
+      },
+      {
+        "key": "boss",
+        "title": "부장님은 어떻게 나를 찾는가",
+        "sectionPath": [
+          "4. 부장님은 어떻게 나를 찾는가"
+        ]
+      },
+      {
+        "key": "grab",
+        "title": "손으로 잡는 세 물건",
+        "sectionPath": [
+          "5. 손으로 잡는 세 물건"
+        ]
+      },
+      {
+        "key": "body",
+        "title": "VR 속 플레이어의 몸",
+        "sectionPath": [
+          "6. VR 속 플레이어의 몸"
+        ]
+      },
+      {
+        "key": "issues",
+        "title": "만들며 생긴 문제",
+        "sectionPath": [
+          "7. 만들며 생긴 문제"
+        ]
+      }
     ],
     "slides": [
       {
-        "key": "summary", "chapter": "overview", "layout": "overview", "tab": "개요",
-        "title": { "text": "1. 개요", "verbatim": true },
-        "lead": { "text": "금요일 17:59, 부장님이 자기 일을 넘길 사람을 찾고 있습니다.", "verbatim": false },
-        "sectionPath": ["1. 개요"],
+        "key": "summary",
+        "chapter": "overview",
+        "layout": "overview",
+        "tab": "개요",
+        "title": {
+          "text": "1. 개요",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "금요일 17:59, 부장님이 자기 일을 넘길 사람을 찾고 있습니다.",
+          "verbatim": false
+        },
+        "sectionPath": [
+          "1. 개요"
+        ],
         "points": [
-          { "label": "", "text": "플레이어는 1분 안에 책상 서랍에서 사원증을 꺼내고, 부장님 몰래 출입문 인식기에 찍은 뒤 문을 통과해야 합니다.", "verbatim": true },
-          { "label": "", "text": "목표한 경험은 \"서두르면 소리가 나고, 소리를 내면 숨느라 시간을 잃는 긴장 속에서 무사히 탈출에 성공하는 경험\"입니다.", "verbatim": true },
-          { "label": "", "text": "Quest 3S에서 직접 플레이해 보고 무엇을 남기고 바꿀지 정하는 것은 제가 주도했습니다.", "verbatim": true }
+          {
+            "label": "",
+            "text": "플레이어는 1분 안에 책상 서랍에서 사원증을 꺼내고, 부장님 몰래 출입문 인식기에 찍은 뒤 문을 통과해야 합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "목표한 경험은 \"서두르면 소리가 나고, 소리를 내면 숨느라 시간을 잃는 긴장 속에서 무사히 탈출에 성공하는 경험\"입니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "Quest 3S에서 직접 플레이해 보고 무엇을 남기고 바꿀지 정하는 것은 제가 주도했습니다.",
+            "verbatim": true
+          }
         ],
         "visuals": [
-          { "kind": "image", "src": "images/cover.png", "w": 2559, "h": 1439, "sectionPath": ["퇴근하겠습니다! — 부장님 눈을 피해 정시 퇴근하는 VR 잠입 게임"], "caption": { "text": "칸막이 뒤에 몸을 낮추고 고개를 기울여 자리에 앉은 부장님을 엿보는 장면", "verbatim": true } }
+          {
+            "kind": "image",
+            "src": "images/cover.png",
+            "w": 2559,
+            "h": 1439,
+            "sectionPath": [
+              "퇴근하겠습니다! — 부장님 눈을 피해 정시 퇴근하는 VR 잠입 게임"
+            ],
+            "caption": {
+              "text": "칸막이 뒤에 몸을 낮추고 고개를 기울여 자리에 앉은 부장님을 엿보는 장면",
+              "verbatim": true
+            }
+          },
+          {
+            "kind": "image",
+            "src": "images/gameplay.gif",
+            "w": 640,
+            "h": 360,
+            "caption": {
+              "text": "서랍에서 사원증을 챙기고 리모컨으로 예약 출력한 뒤 사원증을 찍고 퇴근하기까지 한 판",
+              "verbatim": true
+            }
+          }
         ]
       },
       {
-        "key": "flow", "chapter": "play", "layout": "visual", "tab": "흐름",
-        "title": { "text": "2.1 한 판의 흐름과 세 번의 도전", "verbatim": true },
-        "lead": { "text": "기획서에 없던 프린터로 부장님 시선을 돌리는 단계를 더했습니다.", "verbatim": false },
-        "sectionPath": ["2. 플레이", "2.1 한 판의 흐름과 세 번의 도전"],
-        "points": [
-          { "label": "", "text": "출입문 앞은 칸막이가 끊긴 노출 구간이라, 부장님이 프린터를 보고 있지 않을 때 들어서면 바로 들킵니다.", "verbatim": true },
-          { "label": "", "text": "처음 온 플레이어가 이 버튼을 누르기를 바라고 둔 함정으로, 누르면 부장님이 곧바로 이쪽을 봐서 들킵니다.", "verbatim": true },
-          { "label": "", "text": "리모컨은 그립을 계속 쥐고 있어야 하고, 놓치면 바닥에 떨어지는 소리에 들킵니다.", "verbatim": true },
-          { "label": "", "text": "이때부터 7초가 출입문을 지날 시간입니다.", "verbatim": true }
+        "key": "flow",
+        "chapter": "play",
+        "layout": "visual",
+        "tab": "흐름",
+        "title": {
+          "text": "2.1 한 판의 흐름과 세 번의 도전",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "기획서에 없던 프린터로 부장님 시선을 돌리는 단계를 더했습니다.",
+          "verbatim": false
+        },
+        "sectionPath": [
+          "2. 플레이",
+          "2.1 한 판의 흐름과 세 번의 도전"
         ],
-        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "---" } ]
-      },
-      {
-        "key": "rounds", "chapter": "play", "layout": "full", "tab": "흐름",
-        "title": { "text": "2.1 한 판의 흐름과 세 번의 도전", "verbatim": true },
-        "lead": { "text": "설명 없이 실패하며 규칙을 배우도록, 다음 흐름을 의도했습니다.", "verbatim": true },
-        "sectionPath": ["2. 플레이", "2.1 한 판의 흐름과 세 번의 도전"],
         "points": [
-          { "label": "", "text": "실패할 때마다 플레이어 독백으로 다음에 할 일을 알려 주는 것은 이 흐름 때문입니다.", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "table", "n": 1, "fp": "회차|의도한 흐름|배우는 것|실패할 때 독백" } ]
-      },
-      {
-        "key": "clock", "chapter": "play", "layout": "code", "tab": "선택",
-        "title": { "text": "2.3 시계는 1분, 실제로는 90초", "verbatim": true },
-        "lead": { "text": "그래서 숫자는 그대로 두고 시간이 흐르는 속도를 바꿨습니다.", "verbatim": true },
-        "sectionPath": ["2. 플레이", "2.3 시계는 1분, 실제로는 90초"],
-        "points": [
-          { "label": "", "text": "프린터 단계를 추가하고 나니 60초가 촉박해졌습니다.", "verbatim": true },
-          { "label": "", "text": "게임 속 1초를 실제 1.5초로 두어, 시계는 01:00부터 줄어들지만 실제로는 90초가 주어집니다.", "verbatim": true },
-          { "label": "", "text": "느리게 흐르는 것은 손목시계에 보이는 시간뿐입니다.", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "code", "n": 1, "fp": "const float SecondsPerClockSecond = 1.5f;" } ]
-      },
-      {
-        "key": "arch", "chapter": "structure", "layout": "visual", "tab": "구조",
-        "title": { "text": "3. 구조 — XRI 위에 올린 게임 규칙", "verbatim": true },
-        "lead": { "text": "잡는 것은 XRI에 맡기고, 그 결과로 무엇이 일어나는지는 게임 클래스가 정합니다.", "verbatim": false },
-        "sectionPath": ["3. 구조 — XRI 위에 올린 게임 규칙"],
-        "points": [
-          { "label": "", "text": "양손은 손이 닿은 물체만 잡는 `XRDirectInteractor`이고, 잡을 수 있는 물체는 서랍 손잡이·사원증·리모컨 세 가지입니다.", "verbatim": false },
-          { "label": "", "text": "소음과 발각은 모두 `OfficeRun.ReportNoise`와 `OfficeRun.Caught` 두 곳을 거칩니다.", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "---" } ]
-      },
-      {
-        "key": "boss-state", "chapter": "boss", "layout": "visual", "tab": "흐름",
-        "title": { "text": "4.1 앉기 · 일어서기 · 둘러보기", "verbatim": true },
-        "lead": { "text": "부장님은 일어서서 둘러보는 동안에만 플레이어를 찾습니다.", "verbatim": true },
-        "sectionPath": ["4. 부장님은 어떻게 나를 찾는가", "4.1 앉기 · 일어서기 · 둘러보기"],
-        "points": [
-          { "label": "", "text": "큰 소리는 바로 실패가 아니라, 부장님을 일으켜 수색을 앞당깁니다.", "verbatim": true },
-          { "label": "", "text": "그래서 일어나는 1.2초 동안 의자가 뒤로 밀리고, 팔을 책상으로 뻗어 짚는 자세가 나옵니다.", "verbatim": false },
-          { "label": "", "text": "이 1.2초가 숨을 시간이고, 플레이어가 고개를 돌려 부장님을 직접 살펴야 하는 이유입니다.", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "mermaid", "n": 1, "fp": "stateDiagram-v2" } ]
-      },
-      {
-        "key": "boss-search", "chapter": "boss", "layout": "code", "tab": "구현",
-        "title": { "text": "4.2 보이는가, 들리는가", "verbatim": true },
-        "lead": { "text": "둘러보는 동안에는 매 프레임 플레이어 머리가 보이는지 확인합니다.", "verbatim": true },
-        "sectionPath": ["4. 부장님은 어떻게 나를 찾는가", "4.2 보이는가, 들리는가"],
-        "points": [
-          { "label": "", "text": "16m 안, 부장님이 보는 방향 좌우 49° 안이고, 그 사이를 칸막이가 막지 않으면 \"보인다\"입니다.", "verbatim": true },
-          { "label": "", "text": "판정 대상이 헤드셋의 실제 위치(`View`)라서, 칸막이 뒤에서 몸을 낮추면 가려집니다.", "verbatim": false },
-          { "label": "서랍 레일", "text": "서랍을 0.52m/s보다 빨리 당김", "verbatim": true },
-          { "label": "큰 발소리", "text": "왼쪽 스틱 72% 이상으로 이동", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "code", "n": 1, "fp": "void Search()" } ]
-      },
-      {
-        "key": "tuning", "chapter": "boss", "layout": "full", "tab": "선택",
-        "title": { "text": "4.3 플레이하며 바꾼 수치", "verbatim": true },
-        "lead": { "text": "Quest 3S에서 직접 플레이해 보니, 조금만 빨리 걸어도 부장님이 일어나 이동이 너무 민감했습니다.", "verbatim": true },
-        "sectionPath": ["4. 부장님은 어떻게 나를 찾는가", "4.3 플레이하며 바꾼 수치"],
-        "points": [
-          { "label": "", "text": "그래서 위 세 수치를 모두 넉넉한 판정 쪽으로 바꿨습니다.", "verbatim": true },
-          { "label": "", "text": "그래서 시간을 5초에서 7초로 늘리고, 그동안은 소음과 발각 판정을 모두 끄고 `ReportNoise`와 `Caught` 두 곳에 같은 조건을 걸었습니다.", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "table", "n": 1, "fp": "무엇|전|후|무엇을 보고" } ]
-      },
-      {
-        "key": "drawer", "chapter": "grab", "layout": "code", "tab": "구현",
-        "title": { "text": "5.1 서랍 — 잡기만 받고, 움직임은 직접 계산", "verbatim": true },
-        "lead": { "text": "그래서 손잡이는 움직이지 않는 `XRSimpleInteractable`로 두고 잡았다는 사실과 잡은 손만 받습니다.", "verbatim": true },
-        "sectionPath": ["5. 손으로 잡는 세 물건", "5.1 서랍 — 잡기만 받고, 움직임은 직접 계산"],
-        "points": [
-          { "label": "", "text": "서랍을 `XRGrabInteractable`로 잡게 하면 손을 따라 움직이는 것은 쉽지만, 열리는 범위를 막고 당기는 속도를 재려면 결국 서랍 위치를 따로 계산해야 합니다.", "verbatim": true },
-          { "label": "", "text": "`HandZ`는 잡은 손의 잡기 지점(`GetAttachTransform`)을 책상 기준 좌표로 바꿔 앞뒤 값만 꺼냅니다.", "verbatim": true },
-          { "label": "", "text": "위아래·좌우로 손이 흔들려도 서랍은 앞뒤로만 움직입니다.", "verbatim": true },
-          { "label": "", "text": "기획서의 \"서랍을 살살 열어\"가 손을 천천히 당기는 동작 그대로 판정됩니다.", "verbatim": true }
-        ],
-        "visuals": [ { "kind": "code", "n": 1, "lines": [1, 19], "fp": "void Awake()" } ]
-      },
-      {
-        "key": "badge", "chapter": "grab", "layout": "full", "tab": "선택",
-        "title": { "text": "5.2 사원증 — 소켓에 꽂는 대신 '보유'로", "verbatim": true },
-        "lead": { "text": "이후 사원증은 잡는 순간 '보유' 상태로 기록하고, 문 앞에서 B를 눌러 찍게 바꿨습니다.", "verbatim": true },
-        "sectionPath": ["5. 손으로 잡는 세 물건", "5.2 사원증 — 소켓에 꽂는 대신 '보유'로"],
-        "points": [
-          { "label": "", "text": "리모컨은 그립을 계속 쥐고 있어야 하므로, 사원증까지 손에 들면 두 손이 모두 묶이기 때문이었습니다.", "verbatim": true }
+          {
+            "label": "",
+            "text": "출입문 앞은 칸막이가 끊긴 노출 구간이라, 부장님이 프린터를 보고 있지 않을 때 들어서면 바로 들킵니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "처음 온 플레이어가 이 버튼을 누르기를 바라고 둔 함정으로, 누르면 부장님이 곧바로 이쪽을 봐서 들킵니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "리모컨은 그립을 계속 쥐고 있어야 하고, 놓치면 바닥에 떨어지는 소리에 들킵니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "이때부터 7초가 출입문을 지날 시간입니다.",
+            "verbatim": true
+          }
         ],
         "visuals": [
-          { "kind": "table", "n": 1, "fp": "방식|손|인식기" },
-          { "kind": "code", "n": 1, "fp": "// OfficeDrawer.cs" }
+          {
+            "kind": "mermaid",
+            "n": 1,
+            "fp": "---"
+          },
+          {
+            "kind": "image",
+            "src": "images/printer.png",
+            "w": 1096,
+            "h": 736,
+            "caption": {
+              "text": "프린터 정면의 빨간 출력 버튼과 그 아래 회색 리모컨",
+              "verbatim": true
+            }
+          }
         ]
       },
       {
-        "key": "remote", "chapter": "grab", "layout": "code", "tab": "구현",
-        "title": { "text": "5.3 리모컨 — 놓는 것이 곧 실패가 되도록", "verbatim": true },
-        "lead": { "text": "리모컨은 \"그립을 놓으면 떨어뜨려 들킨다\"는 규칙이 있어서, `XRGrabInteractable`을 상속해 잡기 규칙 두 개를 바꿨습니다.", "verbatim": true },
-        "sectionPath": ["5. 손으로 잡는 세 물건", "5.3 리모컨 — 놓는 것이 곧 실패가 되도록"],
-        "points": [
-          { "label": "OnSelectExited", "text": "선택이 끝나면(손을 놓으면) 물리를 켜서 떨어뜨립니다.", "verbatim": true },
-          { "label": "IsSelectableBy", "text": "한 번 떨어진 리모컨은 다시 잡을 수 없습니다.", "verbatim": true },
-          { "label": "OnCollisionEnter", "text": "바닥에 처음 부딪히는 소리가 나는 순간 들킵니다.", "verbatim": true },
-          { "label": "", "text": "이 구조는 \"선택이 끝난 이유\"를 따지지 않습니다.", "verbatim": true }
+        "key": "rounds",
+        "chapter": "play",
+        "layout": "full",
+        "tab": "흐름",
+        "title": {
+          "text": "2.1 한 판의 흐름과 세 번의 도전",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "설명 없이 실패하며 규칙을 배우도록, 다음 흐름을 의도했습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 플레이",
+          "2.1 한 판의 흐름과 세 번의 도전"
         ],
-        "visuals": [ { "kind": "code", "n": 1, "lines": [3, 21], "fp": "public sealed class OfficePrinterRemote : XRGrabInteractable" } ]
-      },
-      {
-        "key": "direct", "chapter": "grab", "layout": "overview", "tab": "구현",
-        "title": { "text": "5.4 손을 대야 잡힌다 — Direct Interactor", "verbatim": true },
-        "lead": { "text": "양손은 `XRDirectInteractor`라서 컨트롤러가 물체에 닿아 있어야 잡힙니다.", "verbatim": true },
-        "sectionPath": ["5. 손으로 잡는 세 물건", "5.4 손을 대야 잡힌다 — Direct Interactor"],
         "points": [
-          { "label": "", "text": "멀리서 가리켜 잡는 `XRRayInteractor`나, 둘을 합친 Near-Far Interactor와 달리 가까이에서만 잡힙니다.", "verbatim": true },
-          { "label": "이유", "text": "몰래 다가가 손을 뻗어 직접 잡는 긴장감과 실감을 주려는 원래 의도와 맞지 않았기에 Direct로 두었습니다.", "verbatim": true },
-          { "label": "", "text": "화면 가운데로 대상을 조준하고 키를 누르면 `StartManualInteraction`으로 오른손이 그 물체를 잡게 하고, 떼면 `EndManualInteraction`으로 놓게 합니다.", "verbatim": true },
-          { "label": "", "text": "XRI가 VR과 똑같이 `selectEntered`·`selectExited`를 내므로, 서랍·사원증·리모컨 코드는 VR인지 PC인지 모릅니다.", "verbatim": true }
-        ],
-        "visuals": []
-      },
-      {
-        "key": "eye-height", "chapter": "body", "layout": "code", "tab": "구현",
-        "title": { "text": "6.1 눈높이 — 카메라 대신 추적 공간을 옮긴다", "verbatim": true },
-        "lead": { "text": "대신 머리와 두 손이 함께 들어 있는 부모, 추적 공간(`trackingSpace`) 전체를 올리고 내립니다.", "verbatim": true },
-        "sectionPath": ["6. VR 속 플레이어의 몸", "6.1 눈높이 — 카메라 대신 추적 공간을 옮긴다"],
-        "points": [
-          { "label": "", "text": "VR에서는 카메라(머리) 위치를 기기가 매 프레임 덮어쓰므로 직접 옮길 수 없습니다.", "verbatim": true },
-          { "label": "", "text": "추적 기준을 바닥(Floor)으로 맞춰 두어, `view.localPosition.y`는 바닥에서 잰 실제 머리 높이입니다.", "verbatim": true },
-          { "label": "", "text": "실제 머리 높이가 얼마든, 추적 공간을 `1.63m − 실제 높이`만큼 옮겨 눈높이를 1.63m로 맞춥니다.", "verbatim": true },
-          { "label": "", "text": "헤드셋 위치는 렌더 직전에 한 번 더 갱신되므로, 그 뒤에 다시 맞춰야 높이가 흔들리지 않습니다.", "verbatim": true }
+          {
+            "label": "",
+            "text": "실패할 때마다 플레이어 독백으로 다음에 할 일을 알려 주는 것은 이 흐름 때문입니다.",
+            "verbatim": true
+          }
         ],
         "visuals": [
-          { "kind": "code", "n": 1, "fp": "[BeforeRenderOrder(50)]" }
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "회차|의도한 흐름|배우는 것|실패할 때 독백"
+          }
         ]
       },
       {
-        "key": "locomotion", "chapter": "body", "layout": "code", "tab": "구현",
-        "title": { "text": "6.2 이동과 회전", "verbatim": true },
-        "lead": { "text": "앞은 머리가 보는 방향입니다.", "verbatim": true },
-        "sectionPath": ["6. VR 속 플레이어의 몸", "6.2 이동과 회전"],
-        "points": [
-          { "label": "", "text": "위나 아래를 보고 있어도 수평으로만 움직입니다.", "verbatim": true },
-          { "label": "", "text": "스틱을 17% 이하로 기울이면 움직이지 않습니다.", "verbatim": true },
-          { "label": "", "text": "몸을 낮추거나 시계를 보는 동안에는 0.6m/s로 느리고 조용하게 걷습니다.", "verbatim": true },
-          { "label": "", "text": "플레이 공간의 가운데가 아니라 머리를 축으로 돌아야 제자리에서 도는 느낌이 납니다.", "verbatim": true }
+        "key": "clock",
+        "chapter": "play",
+        "layout": "code",
+        "tab": "선택",
+        "title": {
+          "text": "2.3 시계는 1분, 실제로는 90초",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "그래서 숫자는 그대로 두고 시간이 흐르는 속도를 바꿨습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 플레이",
+          "2.3 시계는 1분, 실제로는 90초"
         ],
-        "visuals": [ { "kind": "code", "n": 1, "fp": "Vector3 forward = Vector3.ProjectOnPlane(view.forward, Vecto" } ]
+        "points": [
+          {
+            "label": "",
+            "text": "프린터 단계를 추가하고 나니 60초가 촉박해졌습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "게임 속 1초를 실제 1.5초로 두어, 시계는 01:00부터 줄어들지만 실제로는 90초가 주어집니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "느리게 흐르는 것은 손목시계에 보이는 시간뿐입니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "const float SecondsPerClockSecond = 1.5f;"
+          }
+        ]
       },
       {
-        "key": "hud", "chapter": "body", "layout": "code", "tab": "구현",
-        "title": { "text": "6.3 화면에 붙는 UI", "verbatim": true },
-        "lead": { "text": "VR에는 PC의 화면 위 UI(Screen Space Overlay)가 없어서, 대사와 시계도 3D 공간 안의 물체처럼 그려집니다.", "verbatim": true },
-        "sectionPath": ["6. VR 속 플레이어의 몸", "6.3 화면에 붙는 UI"],
-        "points": [
-          { "label": "", "text": "그래서 처음에는 대사가 칸막이에, 시계가 손에 쥔 리모컨에 가려졌습니다.", "verbatim": true },
-          { "label": "", "text": "Quest에서는 UI에 깊이 검사를 끄고(`ZTest Always`) 맨 마지막에 그리는(`Queue = Overlay`) 머티리얼을 씌워, 어떤 물체보다도 앞에 보이게 했습니다.", "verbatim": true }
+        "key": "arch",
+        "chapter": "structure",
+        "layout": "visual",
+        "tab": "구조",
+        "title": {
+          "text": "3. 구조 — XRI 위에 올린 게임 규칙",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "잡는 것은 XRI에 맡기고, 그 결과로 무엇이 일어나는지는 게임 클래스가 정합니다.",
+          "verbatim": false
+        },
+        "sectionPath": [
+          "3. 구조 — XRI 위에 올린 게임 규칙"
         ],
-        "visuals": [ { "kind": "code", "n": 1, "fp": "if (!headsetOverlay) headsetOverlay = Resources.Load<Materia" } ]
+        "points": [
+          {
+            "label": "",
+            "text": "양손은 손이 닿은 물체만 잡는 `XRDirectInteractor`이고, 잡을 수 있는 물체는 서랍 손잡이·사원증·리모컨 세 가지입니다.",
+            "verbatim": false
+          },
+          {
+            "label": "",
+            "text": "소음과 발각은 모두 `OfficeRun.ReportNoise`와 `OfficeRun.Caught` 두 곳을 거칩니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "mermaid",
+            "n": 1,
+            "fp": "---"
+          }
+        ]
       },
       {
-        "key": "remote-drop", "chapter": "issues", "layout": "problem", "tab": "문제 해결",
-        "title": { "text": "7.1 우클릭을 누르고 있는데 리모컨이 떨어지던 문제", "verbatim": true },
+        "key": "boss-state",
+        "chapter": "boss",
+        "layout": "visual",
+        "tab": "흐름",
+        "title": {
+          "text": "4.1 앉기 · 일어서기 · 둘러보기",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "부장님은 일어서서 둘러보는 동안에만 플레이어를 찾습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. 부장님은 어떻게 나를 찾는가",
+          "4.1 앉기 · 일어서기 · 둘러보기"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "큰 소리는 바로 실패가 아니라, 부장님을 일으켜 수색을 앞당깁니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "그래서 일어나는 1.2초 동안 의자가 뒤로 밀리고, 팔을 책상으로 뻗어 짚는 자세가 나옵니다.",
+            "verbatim": false
+          },
+          {
+            "label": "",
+            "text": "이 1.2초가 숨을 시간이고, 플레이어가 고개를 돌려 부장님을 직접 살펴야 하는 이유입니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "mermaid",
+            "n": 1,
+            "fp": "stateDiagram-v2"
+          }
+        ]
+      },
+      {
+        "key": "boss-search",
+        "chapter": "boss",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "4.2 보이는가, 들리는가",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "둘러보는 동안에는 매 프레임 플레이어 머리가 보이는지 확인합니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. 부장님은 어떻게 나를 찾는가",
+          "4.2 보이는가, 들리는가"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "16m 안, 부장님이 보는 방향 좌우 49° 안이고, 그 사이를 칸막이가 막지 않으면 \"보인다\"입니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "판정 대상이 헤드셋의 실제 위치(`View`)라서, 칸막이 뒤에서 몸을 낮추면 가려집니다.",
+            "verbatim": false
+          },
+          {
+            "label": "서랍 레일",
+            "text": "서랍을 0.52m/s보다 빨리 당김",
+            "verbatim": true
+          },
+          {
+            "label": "큰 발소리",
+            "text": "왼쪽 스틱 72% 이상으로 이동",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "void Search()"
+          }
+        ]
+      },
+      {
+        "key": "tuning",
+        "chapter": "boss",
+        "layout": "full",
+        "tab": "선택",
+        "title": {
+          "text": "4.3 플레이하며 바꾼 수치",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "Quest 3S에서 직접 플레이해 보니, 조금만 빨리 걸어도 부장님이 일어나 이동이 너무 민감했습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. 부장님은 어떻게 나를 찾는가",
+          "4.3 플레이하며 바꾼 수치"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "그래서 위 세 수치를 모두 넉넉한 판정 쪽으로 바꿨습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "그래서 시간을 5초에서 7초로 늘리고, 그동안은 소음과 발각 판정을 모두 끄고 `ReportNoise`와 `Caught` 두 곳에 같은 조건을 걸었습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "무엇|전|후|무엇을 보고"
+          }
+        ]
+      },
+      {
+        "key": "drawer",
+        "chapter": "grab",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "5.1 서랍 — 잡기만 받고, 움직임은 직접 계산",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "그래서 손잡이는 움직이지 않는 `XRSimpleInteractable`로 두고 잡았다는 사실과 잡은 손만 받습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. 손으로 잡는 세 물건",
+          "5.1 서랍 — 잡기만 받고, 움직임은 직접 계산"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "서랍을 `XRGrabInteractable`로 잡게 하면 손을 따라 움직이는 것은 쉽지만, 열리는 범위를 막고 당기는 속도를 재려면 결국 서랍 위치를 따로 계산해야 합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "`HandZ`는 잡은 손의 잡기 지점(`GetAttachTransform`)을 책상 기준 좌표로 바꿔 앞뒤 값만 꺼냅니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "위아래·좌우로 손이 흔들려도 서랍은 앞뒤로만 움직입니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "기획서의 \"서랍을 살살 열어\"가 손을 천천히 당기는 동작 그대로 판정됩니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "lines": [
+              1,
+              19
+            ],
+            "fp": "void Awake()"
+          }
+        ]
+      },
+      {
+        "key": "badge",
+        "chapter": "grab",
+        "layout": "full",
+        "tab": "선택",
+        "title": {
+          "text": "5.2 사원증 — 소켓에 꽂는 대신 '보유'로",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "이후 사원증은 잡는 순간 '보유' 상태로 기록하고, 문 앞에서 B를 눌러 찍게 바꿨습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. 손으로 잡는 세 물건",
+          "5.2 사원증 — 소켓에 꽂는 대신 '보유'로"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "리모컨은 그립을 계속 쥐고 있어야 하므로, 사원증까지 손에 들면 두 손이 모두 묶이기 때문이었습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "방식|손|인식기"
+          },
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "// OfficeDrawer.cs"
+          }
+        ]
+      },
+      {
+        "key": "remote",
+        "chapter": "grab",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "5.3 리모컨 — 놓는 것이 곧 실패가 되도록",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "리모컨은 \"그립을 놓으면 떨어뜨려 들킨다\"는 규칙이 있어서, `XRGrabInteractable`을 상속해 잡기 규칙 두 개를 바꿨습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. 손으로 잡는 세 물건",
+          "5.3 리모컨 — 놓는 것이 곧 실패가 되도록"
+        ],
+        "points": [
+          {
+            "label": "OnSelectExited",
+            "text": "선택이 끝나면(손을 놓으면) 물리를 켜서 떨어뜨립니다.",
+            "verbatim": true
+          },
+          {
+            "label": "IsSelectableBy",
+            "text": "한 번 떨어진 리모컨은 다시 잡을 수 없습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "OnCollisionEnter",
+            "text": "바닥에 처음 부딪히는 소리가 나는 순간 들킵니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "이 구조는 \"선택이 끝난 이유\"를 따지지 않습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "lines": [
+              3,
+              21
+            ],
+            "fp": "public sealed class OfficePrinterRemote : XRGrabInteractable"
+          }
+        ]
+      },
+      {
+        "key": "direct",
+        "chapter": "grab",
+        "layout": "visual",
+        "tab": "구현",
+        "title": {
+          "text": "5.4 손을 대야 잡힌다 — Direct Interactor",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "양손은 `XRDirectInteractor`라서 컨트롤러가 물체에 닿아 있어야 잡힙니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. 손으로 잡는 세 물건",
+          "5.4 손을 대야 잡힌다 — Direct Interactor"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "멀리서 가리켜 잡는 `XRRayInteractor`나, 둘을 합친 Near-Far Interactor와 달리 가까이에서만 잡힙니다.",
+            "verbatim": true
+          },
+          {
+            "label": "이유",
+            "text": "몰래 다가가 손을 뻗어 직접 잡는 긴장감과 실감을 주려는 원래 의도와 맞지 않았기에 Direct로 두었습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "화면 가운데로 대상을 조준하고 키를 누르면 `StartManualInteraction`으로 오른손이 그 물체를 잡게 하고, 떼면 `EndManualInteraction`으로 놓게 합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "XRI가 VR과 똑같이 `selectEntered`·`selectExited`를 내므로, 서랍·사원증·리모컨 코드는 VR인지 PC인지 모릅니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/drawer.gif",
+            "w": 800,
+            "h": 450,
+            "caption": {
+              "text": "손잡이를 잡고 천천히 당겨 서랍 안의 사원증이 드러나는 장면",
+              "verbatim": true
+            },
+            "sectionPath": [
+              "5. 손으로 잡는 세 물건",
+              "5.1 서랍 — 잡기만 받고, 움직임은 직접 계산"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "eye-height",
+        "chapter": "body",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "6.1 눈높이 — 카메라 대신 추적 공간을 옮긴다",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "대신 머리와 두 손이 함께 들어 있는 부모, 추적 공간(`trackingSpace`) 전체를 올리고 내립니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "6. VR 속 플레이어의 몸",
+          "6.1 눈높이 — 카메라 대신 추적 공간을 옮긴다"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "VR에서는 카메라(머리) 위치를 기기가 매 프레임 덮어쓰므로 직접 옮길 수 없습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "추적 기준을 바닥(Floor)으로 맞춰 두어, `view.localPosition.y`는 바닥에서 잰 실제 머리 높이입니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "실제 머리 높이가 얼마든, 추적 공간을 `1.63m − 실제 높이`만큼 옮겨 눈높이를 1.63m로 맞춥니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "헤드셋 위치는 렌더 직전에 한 번 더 갱신되므로, 그 뒤에 다시 맞춰야 높이가 흔들리지 않습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "[BeforeRenderOrder(50)]"
+          }
+        ]
+      },
+      {
+        "key": "locomotion",
+        "chapter": "body",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "6.2 이동과 회전",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "앞은 머리가 보는 방향입니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "6. VR 속 플레이어의 몸",
+          "6.2 이동과 회전"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "위나 아래를 보고 있어도 수평으로만 움직입니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "스틱을 17% 이하로 기울이면 움직이지 않습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "몸을 낮추거나 시계를 보는 동안에는 0.6m/s로 느리고 조용하게 걷습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "플레이 공간의 가운데가 아니라 머리를 축으로 돌아야 제자리에서 도는 느낌이 납니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "Vector3 forward = Vector3.ProjectOnPlane(view.forward, Vecto"
+          }
+        ]
+      },
+      {
+        "key": "hud",
+        "chapter": "body",
+        "layout": "code",
+        "tab": "구현",
+        "title": {
+          "text": "6.3 화면에 붙는 UI",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "VR에는 PC의 화면 위 UI(Screen Space Overlay)가 없어서, 대사와 시계도 3D 공간 안의 물체처럼 그려집니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "6. VR 속 플레이어의 몸",
+          "6.3 화면에 붙는 UI"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "그래서 처음에는 대사가 칸막이에, 시계가 손에 쥔 리모컨에 가려졌습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "Quest에서는 UI에 깊이 검사를 끄고(`ZTest Always`) 맨 마지막에 그리는(`Queue = Overlay`) 머티리얼을 씌워, 어떤 물체보다도 앞에 보이게 했습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "fp": "if (!headsetOverlay) headsetOverlay = Resources.Load<Materia"
+          },
+          {
+            "kind": "image",
+            "src": "images/hud.png",
+            "w": 1662,
+            "h": 777,
+            "caption": {
+              "text": "칸막이 앞에서도 가려지지 않고 보이는 대사와 시계",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "remote-drop",
+        "chapter": "issues",
+        "layout": "problem",
+        "tab": "문제 해결",
+        "title": {
+          "text": "7.1 우클릭을 누르고 있는데 리모컨이 떨어지던 문제",
+          "verbatim": true
+        },
         "lead": null,
-        "sectionPath": ["7. 만들며 생긴 문제", "7.1 우클릭을 누르고 있는데 리모컨이 떨어지던 문제"],
-        "points": [
-          { "label": "문제", "text": "PC 테스트 모드에서 우클릭을 누른 채 걷거나 둘러보면 들고 있던 리모컨이 저절로 떨어져 들켰습니다.", "verbatim": true },
-          { "label": "원인", "text": "한 프레임이라도 '안 눌림'으로 읽히면 손을 놓았고, 리모컨은 놓인 이유를 따지지 않고 떨어뜨립니다.", "verbatim": false },
-          { "label": "해결", "text": "우클릭 누름에 잡기 1번, 뗌에 놓기 1번만 전달하도록 바꾸고, 누름·뗌이 일어날 때마다 로그를 남기게 했습니다.", "verbatim": true },
-          { "label": "결과", "text": "Parsec 없이 직접 해 보니 떨어지지 않아, Parsec 입력이 원인이었습니다.", "verbatim": false },
-          { "label": "배운 점", "text": "원격 접속 프로그램을 거치면 입력이 실제 조작과 다르게 들어올 수 있다는 것을 직접 겪어 알게 됐습니다.", "verbatim": true }
+        "sectionPath": [
+          "7. 만들며 생긴 문제",
+          "7.1 우클릭을 누르고 있는데 리모컨이 떨어지던 문제"
         ],
-        "visuals": [ { "kind": "code", "n": 1, "lines": [6, 14], "fp": "void ReadDesktopRightButton(InputEventPtr inputEvent, UnityE" } ]
+        "points": [
+          {
+            "label": "문제",
+            "text": "PC 테스트 모드에서 우클릭을 누른 채 걷거나 둘러보면 들고 있던 리모컨이 저절로 떨어져 들켰습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "원인",
+            "text": "한 프레임이라도 '안 눌림'으로 읽히면 손을 놓았고, 리모컨은 놓인 이유를 따지지 않고 떨어뜨립니다.",
+            "verbatim": false
+          },
+          {
+            "label": "해결",
+            "text": "우클릭 누름에 잡기 1번, 뗌에 놓기 1번만 전달하도록 바꾸고, 누름·뗌이 일어날 때마다 로그를 남기게 했습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "결과",
+            "text": "Parsec 없이 직접 해 보니 떨어지지 않아, Parsec 입력이 원인이었습니다.",
+            "verbatim": false
+          },
+          {
+            "label": "배운 점",
+            "text": "원격 접속 프로그램을 거치면 입력이 실제 조작과 다르게 들어올 수 있다는 것을 직접 겪어 알게 됐습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "code",
+            "n": 1,
+            "lines": [
+              6,
+              14
+            ],
+            "fp": "void ReadDesktopRightButton(InputEventPtr inputEvent, UnityE"
+          }
+        ]
       }
     ]
   }
